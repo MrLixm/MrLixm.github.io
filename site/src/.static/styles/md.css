@@ -368,6 +368,11 @@
     p {
         margin: 0;
     }
+
+    code {
+        font-size: inherit;
+        padding: 0 4px;
+    }
 }
 
 /* custom url-preview directive */
