@@ -1,15 +1,19 @@
 # Reviewing OpenEXR in 2026
 
-:description: Where we have a look at the core image format of the vfx industry and benchmark its compression algorithm.
+:description: Where we have a look at the core image format of the vfx industry and benchmark its compression algorithms.
 :image: TODO
 :date-created: 2025-12-28T18:37
 :category: experimentations
 :tags: vfx, image-processing
 :authors: Liam Collod
-:stylesheets: +openexr-2026.css
-:status: unpublished
+:stylesheets: +openexr-2026.css,plots-left.css,plots-right.css
+:status: unlisted
 
 [TOC]
+
+<div class="small-text">
+No LLM or other A.I. technologies were used in the making of this post or this site.
+</div>
 
 !!! warning
 
@@ -254,8 +258,8 @@ And balancing those 3 parameters is one reason we have so many choices.
 Among those 10 contenders we can split them in 2 categories: lossless and lossy.
 Where lossless means it possible to compress and uncompress with retrieving the exact
 same data that were initially compressed. While lossy is the opposite and means *some*
-of the original data will be lost, but it's acceptable because it does not have
-an important visual impact.
+of the original data will be lost. However, lossy is acceptable because the algorithm
+usually manage to remove data which doesn't have an important visuel impact.
 
 <div class="diagram">
 <a href="diagram-compression-dark.svg">
@@ -292,11 +296,45 @@ Those benchmarks were realised in the following configuration:
 - each compression is tested in an individual call to exrmetrics (even if the tool can test them all at once).
 - each operation is run 3 times (`--passes 3`) and we use the median result
 - the machine used runs on Windows 10 and was left inactive during the runs
-- all ratios are caculated relative to the results with no compression
+- all ratios are caculated relative to the results for the run with no compression
+- there's 4 different type of image source available:
+  - `ARRI.HelenJohn.AP0`: a camera plate: 4608 x 3164, 3 channel
+  - `hdri.lilienstein.4k`: an HDRI: 4096 x 2048, 3 channel
+  - `tex.coastrocks.2k`:  a 2K base color texture: 2048 x 2048, 3 channel
+  - `witches.SH003A.1002`: a cgi shot: 2148 x  898, 4 channel - 10 subimages
 
 The whole generation and plotting workflow is wrapped in python script that you can
 find at <https://github.com/MrLixm/benchmark-openexr>.
 
+However, before jumping on conclusion after seeing those plots, keep in mind the following:
+
+- those are "synthetic" tests, performances will vary between each dcc depending on 
+  the way they implemented OpenEXR support.
+- most implementations will be multithreaded.
+
+
+<div class="plots">
+
+<div class="plots-left">
+
+.. include:: plots-left.html
+
+</div>
+
+<div class="plots-right">
+
+.. include:: plots-right.html
+
+</div>
+
+</div>
+
+<div class="small-text">
+
+Tech parenthesis: the above plot selection system uses no javascript and is native html + css (that took quite some time to figure out).
+It's recommended to open it on a screen > 1500px to display 2 plot side by side for comparison purposes.
+
+</div>
 
 ## storing multiple layers
 
@@ -1051,7 +1089,7 @@ Specifically for exr I have a bunch of scripts on my [image-processing git repos
 | script                                                                                                                                | description                                                             |
 |---------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------|
 | [exr-multichannel-to-multipart.py](https://github.com/MrLixm/image-processing-lxm/blob/main/scripts/exr-multichannel-to-multipart.py) | Convert a multichannel exr to multipart.                                |
-| [exr-multipart-to-multichannel.py](https://github.com/MrLixm/image-processing-lxmblob//main/scripts/exr-multipart-to-multichannel.py) | Convert a multipart exr to multichannel.                                |
+| [exr-multipart-to-multichannel.py](https://github.com/MrLixm/image-processing-lxm/blob/main/scripts/exr-multipart-to-multichannel.py) | Convert a multipart exr to multichannel.                                |
 | [exr-recompress.py](https://github.com/MrLixm/image-processing-lxm/blob/main/scripts/exr-recompress.py)                               | Change the compression/bitdepth of the given exr.                       |
 | [exr-cryptomatte-optimize.py](https://github.com/MrLixm/image-processing-lxm/blob/main/scripts/exr-cryptomatte-optimize.py)           | Convert cryptomatte manifest embed in an exr metadata to a sidecar file |
 
@@ -1298,11 +1336,11 @@ my [talk about open-source in vfx at the JDLL 2025](../../resources/jdll2025).
 [^10]: mostly personal speculations; but backed up by (page 3; section 2.2) <https://dl.acm.org/doi/epdf/10.1145/3233085.3233086> 
 [^11]: <https://openexr.com/en/latest/DeepIDsSpecification.html#cryptomatte-comparison>
 [^12]: page 2 (Channel contents) <https://github.com/Psyop/Cryptomatte/blob/master/specification/cryptomatte_specification.pdf>
-[^13]: 0.09(exponent=11,significand=451); 0.45(exponent=13,significand=819); (13-11) * 1023 - 451 + 819
-[^14]: 0.09(exponent=123,significand=3690988); 0.45(exponent=125,significand=6710886); (125-123) * (2<sup>23</sup>-1) - 3690988 + 6710886
+[^13]: `0.09(exponent=11,significand=451); 0.45(exponent=13,significand=819); (13-11) * 1023 - 451 + 819`
+[^14]: `0.09(exponent=123,significand=3690988); 0.45(exponent=125,significand=6710886); (125-123) * (2<sup>23</sup>-1) - 3690988 + 6710886`
 [^15]: [Nick Porcino on ASWF Slack](https://academysoftwarefdn.slack.com/archives/CMLRW4N73/p1698333341750709)
 [^17]: can't find back the source of this meme but if you don't get it sand=silicon=computer
 [^18]: Larry Gritz on ASWF slack <https://academysoftwarefdn.slack.com/archives/CMLRW4N73/p1768862541517599?thread_ts=1768856231.215109&cid=CMLRW4N73>
 [^19]: "The story moves now to New Zealand and Australia" section <https://www.fxguide.com/fxfeatured/the-art-of-deep-compositing/>
-[^20]: Peter Hillman: https://academysoftwarefdn.slack.com/archives/CMLRW4N73/p1681789171043379?thread_ts=1680655079.505659&cid=CMLRW4N73
-[^21]: Peter Hillman: https://academysoftwarefdn.slack.com/archives/CMLRW4N73/p1681849883260599?thread_ts=1680655079.505659&cid=CMLRW4N73
+[^20]: Peter Hillman: <https://academysoftwarefdn.slack.com/archives/CMLRW4N73/p1681789171043379?thread_ts=1680655079.505659&cid=CMLRW4N73>
+[^21]: Peter Hillman: <https://academysoftwarefdn.slack.com/archives/CMLRW4N73/p1681849883260599?thread_ts=1680655079.505659&cid=CMLRW4N73>

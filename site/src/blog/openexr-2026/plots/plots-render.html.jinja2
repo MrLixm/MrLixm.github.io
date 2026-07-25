@@ -1,0 +1,27 @@
+<div class="tab-box">
+  {%- for parameter_class, parameters in PlotParameters.items() %}
+    {%- for parameter in parameters %}
+      {%- set is_checked = loop.first %}
+      <input class="tab-input" id="tab-{{ NAMESPACE }}-{{ parameter.id }}" type="radio" name="tabGroup-{{ NAMESPACE }}-{{ parameter.name }}" {% if is_checked %}checked{% endif %}>
+    {%- endfor %}
+  {%- endfor %}
+  <div class="tabs">
+    {%- for parameter_class, parameters in PlotParameters.items() %}
+      <div class="tab-row">
+        <span class="tab-row-title">{%- if parameter_class.icon %}{% include parameter_class.icon %}{%- endif %}{{ parameter_class.name }}</span>
+        <div class="tab-panels">
+          {%- for parameter in parameters %}
+            <label class="tab-label" for="tab-{{ NAMESPACE }}-{{ parameter.id }}">
+              {{ parameter.value }}
+            </label>
+          {%- endfor %}
+        </div>
+      </div>
+    {%- endfor %}
+  </div>
+  <div class="tab-content">
+    {%- for plot_image in PlotImages %}
+      <img id="plot-{{ NAMESPACE }}-{{ plot_image.parameters.id }}" src="{{ plot_image.path|escape }}" alt="{{ plot_image.alt|escape }}" title="{{ plot_image.title|escape }}">
+    {%- endfor %}
+  </div>
+</div>

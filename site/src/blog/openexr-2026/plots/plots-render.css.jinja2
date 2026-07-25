@@ -1,0 +1,16 @@
+/* HIGHLIGHT label when matching input are checked */
+{%- for parameter_class, parameters in PlotParameters.items() %}
+{%- for parameter in parameters %}
+.tab-box input:checked#tab-{{ NAMESPACE }}-{{ parameter.id }} ~ .tabs label[for="tab-{{ NAMESPACE }}-{{ parameter.id }}"] {
+    background-color: var(--plot-tab-checked-bg-color);
+    color: var(--plot-tab-checked-color);
+    font-weight: var(--plot-tab-checked-font-weight);
+    border-width: var(--plot-tab-checked-border-width);
+}
+{%- endfor %}
+{%- endfor %}
+/* DISPLAY image when matching input are checked */
+{%- for plot_image in PlotImages %}
+.tab-box {% for tab_id in plot_image.parameters.input_ids %}input:checked#tab-{{ NAMESPACE }}-{{ tab_id }} ~ {% endfor %}.tab-content > img#plot-{{ NAMESPACE }}-{{ plot_image.parameters.id }}{% if not loop.last %}, {% endif %}{%- endfor %} {
+    display: block;
+}

@@ -1,0 +1,140 @@
+/* HIGHLIGHT label when matching input are checked */
+.tab-box input:checked#tab-plots-left-plot-type-bars ~ .tabs label[for="tab-plots-left-plot-type-bars"] {
+    background-color: var(--plot-tab-checked-bg-color);
+    color: var(--plot-tab-checked-color);
+    font-weight: var(--plot-tab-checked-font-weight);
+    border-width: var(--plot-tab-checked-border-width);
+}
+.tab-box input:checked#tab-plots-left-plot-type-points ~ .tabs label[for="tab-plots-left-plot-type-points"] {
+    background-color: var(--plot-tab-checked-bg-color);
+    color: var(--plot-tab-checked-color);
+    font-weight: var(--plot-tab-checked-font-weight);
+    border-width: var(--plot-tab-checked-border-width);
+}
+.tab-box input:checked#tab-plots-left-cpu-threads-1 ~ .tabs label[for="tab-plots-left-cpu-threads-1"] {
+    background-color: var(--plot-tab-checked-bg-color);
+    color: var(--plot-tab-checked-color);
+    font-weight: var(--plot-tab-checked-font-weight);
+    border-width: var(--plot-tab-checked-border-width);
+}
+.tab-box input:checked#tab-plots-left-cpu-threads-4 ~ .tabs label[for="tab-plots-left-cpu-threads-4"] {
+    background-color: var(--plot-tab-checked-bg-color);
+    color: var(--plot-tab-checked-color);
+    font-weight: var(--plot-tab-checked-font-weight);
+    border-width: var(--plot-tab-checked-border-width);
+}
+.tab-box input:checked#tab-plots-left-bitdepth-float ~ .tabs label[for="tab-plots-left-bitdepth-float"] {
+    background-color: var(--plot-tab-checked-bg-color);
+    color: var(--plot-tab-checked-color);
+    font-weight: var(--plot-tab-checked-font-weight);
+    border-width: var(--plot-tab-checked-border-width);
+}
+.tab-box input:checked#tab-plots-left-bitdepth-half ~ .tabs label[for="tab-plots-left-bitdepth-half"] {
+    background-color: var(--plot-tab-checked-bg-color);
+    color: var(--plot-tab-checked-color);
+    font-weight: var(--plot-tab-checked-font-weight);
+    border-width: var(--plot-tab-checked-border-width);
+}
+.tab-box input:checked#tab-plots-left-io-type-read ~ .tabs label[for="tab-plots-left-io-type-read"] {
+    background-color: var(--plot-tab-checked-bg-color);
+    color: var(--plot-tab-checked-color);
+    font-weight: var(--plot-tab-checked-font-weight);
+    border-width: var(--plot-tab-checked-border-width);
+}
+.tab-box input:checked#tab-plots-left-io-type-write ~ .tabs label[for="tab-plots-left-io-type-write"] {
+    background-color: var(--plot-tab-checked-bg-color);
+    color: var(--plot-tab-checked-color);
+    font-weight: var(--plot-tab-checked-font-weight);
+    border-width: var(--plot-tab-checked-border-width);
+}
+.tab-box input:checked#tab-plots-left-source-arri_helenjohn_ap0 ~ .tabs label[for="tab-plots-left-source-arri_helenjohn_ap0"] {
+    background-color: var(--plot-tab-checked-bg-color);
+    color: var(--plot-tab-checked-color);
+    font-weight: var(--plot-tab-checked-font-weight);
+    border-width: var(--plot-tab-checked-border-width);
+}
+.tab-box input:checked#tab-plots-left-source-hdri_lilienstein_4k ~ .tabs label[for="tab-plots-left-source-hdri_lilienstein_4k"] {
+    background-color: var(--plot-tab-checked-bg-color);
+    color: var(--plot-tab-checked-color);
+    font-weight: var(--plot-tab-checked-font-weight);
+    border-width: var(--plot-tab-checked-border-width);
+}
+.tab-box input:checked#tab-plots-left-source-tex_coastrocks_2k ~ .tabs label[for="tab-plots-left-source-tex_coastrocks_2k"] {
+    background-color: var(--plot-tab-checked-bg-color);
+    color: var(--plot-tab-checked-color);
+    font-weight: var(--plot-tab-checked-font-weight);
+    border-width: var(--plot-tab-checked-border-width);
+}
+.tab-box input:checked#tab-plots-left-source-witches_sh003a_1002 ~ .tabs label[for="tab-plots-left-source-witches_sh003a_1002"] {
+    background-color: var(--plot-tab-checked-bg-color);
+    color: var(--plot-tab-checked-color);
+    font-weight: var(--plot-tab-checked-font-weight);
+    border-width: var(--plot-tab-checked-border-width);
+}
+/* DISPLAY image when matching input are checked */
+.tab-box input:checked#tab-plots-left-plot-type-bars ~ input:checked#tab-plots-left-cpu-threads-1 ~ input:checked#tab-plots-left-bitdepth-float ~ input:checked#tab-plots-left-io-type-read ~ input:checked#tab-plots-left-source-arri_helenjohn_ap0 ~ .tab-content > img#plot-plots-left-bars-1-float-read-arri_helenjohn_ap0, 
+.tab-box input:checked#tab-plots-left-plot-type-bars ~ input:checked#tab-plots-left-cpu-threads-1 ~ input:checked#tab-plots-left-bitdepth-half ~ input:checked#tab-plots-left-io-type-read ~ input:checked#tab-plots-left-source-arri_helenjohn_ap0 ~ .tab-content > img#plot-plots-left-bars-1-half-read-arri_helenjohn_ap0, 
+.tab-box input:checked#tab-plots-left-plot-type-bars ~ input:checked#tab-plots-left-cpu-threads-4 ~ input:checked#tab-plots-left-bitdepth-float ~ input:checked#tab-plots-left-io-type-read ~ input:checked#tab-plots-left-source-arri_helenjohn_ap0 ~ .tab-content > img#plot-plots-left-bars-4-float-read-arri_helenjohn_ap0, 
+.tab-box input:checked#tab-plots-left-plot-type-bars ~ input:checked#tab-plots-left-cpu-threads-4 ~ input:checked#tab-plots-left-bitdepth-half ~ input:checked#tab-plots-left-io-type-read ~ input:checked#tab-plots-left-source-arri_helenjohn_ap0 ~ .tab-content > img#plot-plots-left-bars-4-half-read-arri_helenjohn_ap0, 
+.tab-box input:checked#tab-plots-left-plot-type-bars ~ input:checked#tab-plots-left-cpu-threads-1 ~ input:checked#tab-plots-left-bitdepth-float ~ input:checked#tab-plots-left-io-type-write ~ input:checked#tab-plots-left-source-arri_helenjohn_ap0 ~ .tab-content > img#plot-plots-left-bars-1-float-write-arri_helenjohn_ap0, 
+.tab-box input:checked#tab-plots-left-plot-type-bars ~ input:checked#tab-plots-left-cpu-threads-1 ~ input:checked#tab-plots-left-bitdepth-half ~ input:checked#tab-plots-left-io-type-write ~ input:checked#tab-plots-left-source-arri_helenjohn_ap0 ~ .tab-content > img#plot-plots-left-bars-1-half-write-arri_helenjohn_ap0, 
+.tab-box input:checked#tab-plots-left-plot-type-bars ~ input:checked#tab-plots-left-cpu-threads-4 ~ input:checked#tab-plots-left-bitdepth-float ~ input:checked#tab-plots-left-io-type-write ~ input:checked#tab-plots-left-source-arri_helenjohn_ap0 ~ .tab-content > img#plot-plots-left-bars-4-float-write-arri_helenjohn_ap0, 
+.tab-box input:checked#tab-plots-left-plot-type-bars ~ input:checked#tab-plots-left-cpu-threads-4 ~ input:checked#tab-plots-left-bitdepth-half ~ input:checked#tab-plots-left-io-type-write ~ input:checked#tab-plots-left-source-arri_helenjohn_ap0 ~ .tab-content > img#plot-plots-left-bars-4-half-write-arri_helenjohn_ap0, 
+.tab-box input:checked#tab-plots-left-plot-type-bars ~ input:checked#tab-plots-left-cpu-threads-1 ~ input:checked#tab-plots-left-bitdepth-float ~ input:checked#tab-plots-left-io-type-read ~ input:checked#tab-plots-left-source-hdri_lilienstein_4k ~ .tab-content > img#plot-plots-left-bars-1-float-read-hdri_lilienstein_4k, 
+.tab-box input:checked#tab-plots-left-plot-type-bars ~ input:checked#tab-plots-left-cpu-threads-1 ~ input:checked#tab-plots-left-bitdepth-half ~ input:checked#tab-plots-left-io-type-read ~ input:checked#tab-plots-left-source-hdri_lilienstein_4k ~ .tab-content > img#plot-plots-left-bars-1-half-read-hdri_lilienstein_4k, 
+.tab-box input:checked#tab-plots-left-plot-type-bars ~ input:checked#tab-plots-left-cpu-threads-4 ~ input:checked#tab-plots-left-bitdepth-float ~ input:checked#tab-plots-left-io-type-read ~ input:checked#tab-plots-left-source-hdri_lilienstein_4k ~ .tab-content > img#plot-plots-left-bars-4-float-read-hdri_lilienstein_4k, 
+.tab-box input:checked#tab-plots-left-plot-type-bars ~ input:checked#tab-plots-left-cpu-threads-4 ~ input:checked#tab-plots-left-bitdepth-half ~ input:checked#tab-plots-left-io-type-read ~ input:checked#tab-plots-left-source-hdri_lilienstein_4k ~ .tab-content > img#plot-plots-left-bars-4-half-read-hdri_lilienstein_4k, 
+.tab-box input:checked#tab-plots-left-plot-type-bars ~ input:checked#tab-plots-left-cpu-threads-1 ~ input:checked#tab-plots-left-bitdepth-float ~ input:checked#tab-plots-left-io-type-write ~ input:checked#tab-plots-left-source-hdri_lilienstein_4k ~ .tab-content > img#plot-plots-left-bars-1-float-write-hdri_lilienstein_4k, 
+.tab-box input:checked#tab-plots-left-plot-type-bars ~ input:checked#tab-plots-left-cpu-threads-1 ~ input:checked#tab-plots-left-bitdepth-half ~ input:checked#tab-plots-left-io-type-write ~ input:checked#tab-plots-left-source-hdri_lilienstein_4k ~ .tab-content > img#plot-plots-left-bars-1-half-write-hdri_lilienstein_4k, 
+.tab-box input:checked#tab-plots-left-plot-type-bars ~ input:checked#tab-plots-left-cpu-threads-4 ~ input:checked#tab-plots-left-bitdepth-float ~ input:checked#tab-plots-left-io-type-write ~ input:checked#tab-plots-left-source-hdri_lilienstein_4k ~ .tab-content > img#plot-plots-left-bars-4-float-write-hdri_lilienstein_4k, 
+.tab-box input:checked#tab-plots-left-plot-type-bars ~ input:checked#tab-plots-left-cpu-threads-4 ~ input:checked#tab-plots-left-bitdepth-half ~ input:checked#tab-plots-left-io-type-write ~ input:checked#tab-plots-left-source-hdri_lilienstein_4k ~ .tab-content > img#plot-plots-left-bars-4-half-write-hdri_lilienstein_4k, 
+.tab-box input:checked#tab-plots-left-plot-type-bars ~ input:checked#tab-plots-left-cpu-threads-1 ~ input:checked#tab-plots-left-bitdepth-float ~ input:checked#tab-plots-left-io-type-read ~ input:checked#tab-plots-left-source-tex_coastrocks_2k ~ .tab-content > img#plot-plots-left-bars-1-float-read-tex_coastrocks_2k, 
+.tab-box input:checked#tab-plots-left-plot-type-bars ~ input:checked#tab-plots-left-cpu-threads-1 ~ input:checked#tab-plots-left-bitdepth-half ~ input:checked#tab-plots-left-io-type-read ~ input:checked#tab-plots-left-source-tex_coastrocks_2k ~ .tab-content > img#plot-plots-left-bars-1-half-read-tex_coastrocks_2k, 
+.tab-box input:checked#tab-plots-left-plot-type-bars ~ input:checked#tab-plots-left-cpu-threads-4 ~ input:checked#tab-plots-left-bitdepth-float ~ input:checked#tab-plots-left-io-type-read ~ input:checked#tab-plots-left-source-tex_coastrocks_2k ~ .tab-content > img#plot-plots-left-bars-4-float-read-tex_coastrocks_2k, 
+.tab-box input:checked#tab-plots-left-plot-type-bars ~ input:checked#tab-plots-left-cpu-threads-4 ~ input:checked#tab-plots-left-bitdepth-half ~ input:checked#tab-plots-left-io-type-read ~ input:checked#tab-plots-left-source-tex_coastrocks_2k ~ .tab-content > img#plot-plots-left-bars-4-half-read-tex_coastrocks_2k, 
+.tab-box input:checked#tab-plots-left-plot-type-bars ~ input:checked#tab-plots-left-cpu-threads-1 ~ input:checked#tab-plots-left-bitdepth-float ~ input:checked#tab-plots-left-io-type-write ~ input:checked#tab-plots-left-source-tex_coastrocks_2k ~ .tab-content > img#plot-plots-left-bars-1-float-write-tex_coastrocks_2k, 
+.tab-box input:checked#tab-plots-left-plot-type-bars ~ input:checked#tab-plots-left-cpu-threads-1 ~ input:checked#tab-plots-left-bitdepth-half ~ input:checked#tab-plots-left-io-type-write ~ input:checked#tab-plots-left-source-tex_coastrocks_2k ~ .tab-content > img#plot-plots-left-bars-1-half-write-tex_coastrocks_2k, 
+.tab-box input:checked#tab-plots-left-plot-type-bars ~ input:checked#tab-plots-left-cpu-threads-4 ~ input:checked#tab-plots-left-bitdepth-float ~ input:checked#tab-plots-left-io-type-write ~ input:checked#tab-plots-left-source-tex_coastrocks_2k ~ .tab-content > img#plot-plots-left-bars-4-float-write-tex_coastrocks_2k, 
+.tab-box input:checked#tab-plots-left-plot-type-bars ~ input:checked#tab-plots-left-cpu-threads-4 ~ input:checked#tab-plots-left-bitdepth-half ~ input:checked#tab-plots-left-io-type-write ~ input:checked#tab-plots-left-source-tex_coastrocks_2k ~ .tab-content > img#plot-plots-left-bars-4-half-write-tex_coastrocks_2k, 
+.tab-box input:checked#tab-plots-left-plot-type-bars ~ input:checked#tab-plots-left-cpu-threads-1 ~ input:checked#tab-plots-left-bitdepth-float ~ input:checked#tab-plots-left-io-type-read ~ input:checked#tab-plots-left-source-witches_sh003a_1002 ~ .tab-content > img#plot-plots-left-bars-1-float-read-witches_sh003a_1002, 
+.tab-box input:checked#tab-plots-left-plot-type-bars ~ input:checked#tab-plots-left-cpu-threads-1 ~ input:checked#tab-plots-left-bitdepth-half ~ input:checked#tab-plots-left-io-type-read ~ input:checked#tab-plots-left-source-witches_sh003a_1002 ~ .tab-content > img#plot-plots-left-bars-1-half-read-witches_sh003a_1002, 
+.tab-box input:checked#tab-plots-left-plot-type-bars ~ input:checked#tab-plots-left-cpu-threads-4 ~ input:checked#tab-plots-left-bitdepth-float ~ input:checked#tab-plots-left-io-type-read ~ input:checked#tab-plots-left-source-witches_sh003a_1002 ~ .tab-content > img#plot-plots-left-bars-4-float-read-witches_sh003a_1002, 
+.tab-box input:checked#tab-plots-left-plot-type-bars ~ input:checked#tab-plots-left-cpu-threads-4 ~ input:checked#tab-plots-left-bitdepth-half ~ input:checked#tab-plots-left-io-type-read ~ input:checked#tab-plots-left-source-witches_sh003a_1002 ~ .tab-content > img#plot-plots-left-bars-4-half-read-witches_sh003a_1002, 
+.tab-box input:checked#tab-plots-left-plot-type-bars ~ input:checked#tab-plots-left-cpu-threads-1 ~ input:checked#tab-plots-left-bitdepth-float ~ input:checked#tab-plots-left-io-type-write ~ input:checked#tab-plots-left-source-witches_sh003a_1002 ~ .tab-content > img#plot-plots-left-bars-1-float-write-witches_sh003a_1002, 
+.tab-box input:checked#tab-plots-left-plot-type-bars ~ input:checked#tab-plots-left-cpu-threads-1 ~ input:checked#tab-plots-left-bitdepth-half ~ input:checked#tab-plots-left-io-type-write ~ input:checked#tab-plots-left-source-witches_sh003a_1002 ~ .tab-content > img#plot-plots-left-bars-1-half-write-witches_sh003a_1002, 
+.tab-box input:checked#tab-plots-left-plot-type-bars ~ input:checked#tab-plots-left-cpu-threads-4 ~ input:checked#tab-plots-left-bitdepth-float ~ input:checked#tab-plots-left-io-type-write ~ input:checked#tab-plots-left-source-witches_sh003a_1002 ~ .tab-content > img#plot-plots-left-bars-4-float-write-witches_sh003a_1002, 
+.tab-box input:checked#tab-plots-left-plot-type-bars ~ input:checked#tab-plots-left-cpu-threads-4 ~ input:checked#tab-plots-left-bitdepth-half ~ input:checked#tab-plots-left-io-type-write ~ input:checked#tab-plots-left-source-witches_sh003a_1002 ~ .tab-content > img#plot-plots-left-bars-4-half-write-witches_sh003a_1002, 
+.tab-box input:checked#tab-plots-left-plot-type-points ~ input:checked#tab-plots-left-cpu-threads-1 ~ input:checked#tab-plots-left-bitdepth-float ~ input:checked#tab-plots-left-io-type-read ~ input:checked#tab-plots-left-source-arri_helenjohn_ap0 ~ .tab-content > img#plot-plots-left-points-1-float-read-arri_helenjohn_ap0, 
+.tab-box input:checked#tab-plots-left-plot-type-points ~ input:checked#tab-plots-left-cpu-threads-1 ~ input:checked#tab-plots-left-bitdepth-half ~ input:checked#tab-plots-left-io-type-read ~ input:checked#tab-plots-left-source-arri_helenjohn_ap0 ~ .tab-content > img#plot-plots-left-points-1-half-read-arri_helenjohn_ap0, 
+.tab-box input:checked#tab-plots-left-plot-type-points ~ input:checked#tab-plots-left-cpu-threads-4 ~ input:checked#tab-plots-left-bitdepth-float ~ input:checked#tab-plots-left-io-type-read ~ input:checked#tab-plots-left-source-arri_helenjohn_ap0 ~ .tab-content > img#plot-plots-left-points-4-float-read-arri_helenjohn_ap0, 
+.tab-box input:checked#tab-plots-left-plot-type-points ~ input:checked#tab-plots-left-cpu-threads-4 ~ input:checked#tab-plots-left-bitdepth-half ~ input:checked#tab-plots-left-io-type-read ~ input:checked#tab-plots-left-source-arri_helenjohn_ap0 ~ .tab-content > img#plot-plots-left-points-4-half-read-arri_helenjohn_ap0, 
+.tab-box input:checked#tab-plots-left-plot-type-points ~ input:checked#tab-plots-left-cpu-threads-1 ~ input:checked#tab-plots-left-bitdepth-float ~ input:checked#tab-plots-left-io-type-write ~ input:checked#tab-plots-left-source-arri_helenjohn_ap0 ~ .tab-content > img#plot-plots-left-points-1-float-write-arri_helenjohn_ap0, 
+.tab-box input:checked#tab-plots-left-plot-type-points ~ input:checked#tab-plots-left-cpu-threads-1 ~ input:checked#tab-plots-left-bitdepth-half ~ input:checked#tab-plots-left-io-type-write ~ input:checked#tab-plots-left-source-arri_helenjohn_ap0 ~ .tab-content > img#plot-plots-left-points-1-half-write-arri_helenjohn_ap0, 
+.tab-box input:checked#tab-plots-left-plot-type-points ~ input:checked#tab-plots-left-cpu-threads-4 ~ input:checked#tab-plots-left-bitdepth-float ~ input:checked#tab-plots-left-io-type-write ~ input:checked#tab-plots-left-source-arri_helenjohn_ap0 ~ .tab-content > img#plot-plots-left-points-4-float-write-arri_helenjohn_ap0, 
+.tab-box input:checked#tab-plots-left-plot-type-points ~ input:checked#tab-plots-left-cpu-threads-4 ~ input:checked#tab-plots-left-bitdepth-half ~ input:checked#tab-plots-left-io-type-write ~ input:checked#tab-plots-left-source-arri_helenjohn_ap0 ~ .tab-content > img#plot-plots-left-points-4-half-write-arri_helenjohn_ap0, 
+.tab-box input:checked#tab-plots-left-plot-type-points ~ input:checked#tab-plots-left-cpu-threads-1 ~ input:checked#tab-plots-left-bitdepth-float ~ input:checked#tab-plots-left-io-type-read ~ input:checked#tab-plots-left-source-hdri_lilienstein_4k ~ .tab-content > img#plot-plots-left-points-1-float-read-hdri_lilienstein_4k, 
+.tab-box input:checked#tab-plots-left-plot-type-points ~ input:checked#tab-plots-left-cpu-threads-1 ~ input:checked#tab-plots-left-bitdepth-half ~ input:checked#tab-plots-left-io-type-read ~ input:checked#tab-plots-left-source-hdri_lilienstein_4k ~ .tab-content > img#plot-plots-left-points-1-half-read-hdri_lilienstein_4k, 
+.tab-box input:checked#tab-plots-left-plot-type-points ~ input:checked#tab-plots-left-cpu-threads-4 ~ input:checked#tab-plots-left-bitdepth-float ~ input:checked#tab-plots-left-io-type-read ~ input:checked#tab-plots-left-source-hdri_lilienstein_4k ~ .tab-content > img#plot-plots-left-points-4-float-read-hdri_lilienstein_4k, 
+.tab-box input:checked#tab-plots-left-plot-type-points ~ input:checked#tab-plots-left-cpu-threads-4 ~ input:checked#tab-plots-left-bitdepth-half ~ input:checked#tab-plots-left-io-type-read ~ input:checked#tab-plots-left-source-hdri_lilienstein_4k ~ .tab-content > img#plot-plots-left-points-4-half-read-hdri_lilienstein_4k, 
+.tab-box input:checked#tab-plots-left-plot-type-points ~ input:checked#tab-plots-left-cpu-threads-1 ~ input:checked#tab-plots-left-bitdepth-float ~ input:checked#tab-plots-left-io-type-write ~ input:checked#tab-plots-left-source-hdri_lilienstein_4k ~ .tab-content > img#plot-plots-left-points-1-float-write-hdri_lilienstein_4k, 
+.tab-box input:checked#tab-plots-left-plot-type-points ~ input:checked#tab-plots-left-cpu-threads-1 ~ input:checked#tab-plots-left-bitdepth-half ~ input:checked#tab-plots-left-io-type-write ~ input:checked#tab-plots-left-source-hdri_lilienstein_4k ~ .tab-content > img#plot-plots-left-points-1-half-write-hdri_lilienstein_4k, 
+.tab-box input:checked#tab-plots-left-plot-type-points ~ input:checked#tab-plots-left-cpu-threads-4 ~ input:checked#tab-plots-left-bitdepth-float ~ input:checked#tab-plots-left-io-type-write ~ input:checked#tab-plots-left-source-hdri_lilienstein_4k ~ .tab-content > img#plot-plots-left-points-4-float-write-hdri_lilienstein_4k, 
+.tab-box input:checked#tab-plots-left-plot-type-points ~ input:checked#tab-plots-left-cpu-threads-4 ~ input:checked#tab-plots-left-bitdepth-half ~ input:checked#tab-plots-left-io-type-write ~ input:checked#tab-plots-left-source-hdri_lilienstein_4k ~ .tab-content > img#plot-plots-left-points-4-half-write-hdri_lilienstein_4k, 
+.tab-box input:checked#tab-plots-left-plot-type-points ~ input:checked#tab-plots-left-cpu-threads-1 ~ input:checked#tab-plots-left-bitdepth-float ~ input:checked#tab-plots-left-io-type-read ~ input:checked#tab-plots-left-source-tex_coastrocks_2k ~ .tab-content > img#plot-plots-left-points-1-float-read-tex_coastrocks_2k, 
+.tab-box input:checked#tab-plots-left-plot-type-points ~ input:checked#tab-plots-left-cpu-threads-1 ~ input:checked#tab-plots-left-bitdepth-half ~ input:checked#tab-plots-left-io-type-read ~ input:checked#tab-plots-left-source-tex_coastrocks_2k ~ .tab-content > img#plot-plots-left-points-1-half-read-tex_coastrocks_2k, 
+.tab-box input:checked#tab-plots-left-plot-type-points ~ input:checked#tab-plots-left-cpu-threads-4 ~ input:checked#tab-plots-left-bitdepth-float ~ input:checked#tab-plots-left-io-type-read ~ input:checked#tab-plots-left-source-tex_coastrocks_2k ~ .tab-content > img#plot-plots-left-points-4-float-read-tex_coastrocks_2k, 
+.tab-box input:checked#tab-plots-left-plot-type-points ~ input:checked#tab-plots-left-cpu-threads-4 ~ input:checked#tab-plots-left-bitdepth-half ~ input:checked#tab-plots-left-io-type-read ~ input:checked#tab-plots-left-source-tex_coastrocks_2k ~ .tab-content > img#plot-plots-left-points-4-half-read-tex_coastrocks_2k, 
+.tab-box input:checked#tab-plots-left-plot-type-points ~ input:checked#tab-plots-left-cpu-threads-1 ~ input:checked#tab-plots-left-bitdepth-float ~ input:checked#tab-plots-left-io-type-write ~ input:checked#tab-plots-left-source-tex_coastrocks_2k ~ .tab-content > img#plot-plots-left-points-1-float-write-tex_coastrocks_2k, 
+.tab-box input:checked#tab-plots-left-plot-type-points ~ input:checked#tab-plots-left-cpu-threads-1 ~ input:checked#tab-plots-left-bitdepth-half ~ input:checked#tab-plots-left-io-type-write ~ input:checked#tab-plots-left-source-tex_coastrocks_2k ~ .tab-content > img#plot-plots-left-points-1-half-write-tex_coastrocks_2k, 
+.tab-box input:checked#tab-plots-left-plot-type-points ~ input:checked#tab-plots-left-cpu-threads-4 ~ input:checked#tab-plots-left-bitdepth-float ~ input:checked#tab-plots-left-io-type-write ~ input:checked#tab-plots-left-source-tex_coastrocks_2k ~ .tab-content > img#plot-plots-left-points-4-float-write-tex_coastrocks_2k, 
+.tab-box input:checked#tab-plots-left-plot-type-points ~ input:checked#tab-plots-left-cpu-threads-4 ~ input:checked#tab-plots-left-bitdepth-half ~ input:checked#tab-plots-left-io-type-write ~ input:checked#tab-plots-left-source-tex_coastrocks_2k ~ .tab-content > img#plot-plots-left-points-4-half-write-tex_coastrocks_2k, 
+.tab-box input:checked#tab-plots-left-plot-type-points ~ input:checked#tab-plots-left-cpu-threads-1 ~ input:checked#tab-plots-left-bitdepth-float ~ input:checked#tab-plots-left-io-type-read ~ input:checked#tab-plots-left-source-witches_sh003a_1002 ~ .tab-content > img#plot-plots-left-points-1-float-read-witches_sh003a_1002, 
+.tab-box input:checked#tab-plots-left-plot-type-points ~ input:checked#tab-plots-left-cpu-threads-1 ~ input:checked#tab-plots-left-bitdepth-half ~ input:checked#tab-plots-left-io-type-read ~ input:checked#tab-plots-left-source-witches_sh003a_1002 ~ .tab-content > img#plot-plots-left-points-1-half-read-witches_sh003a_1002, 
+.tab-box input:checked#tab-plots-left-plot-type-points ~ input:checked#tab-plots-left-cpu-threads-4 ~ input:checked#tab-plots-left-bitdepth-float ~ input:checked#tab-plots-left-io-type-read ~ input:checked#tab-plots-left-source-witches_sh003a_1002 ~ .tab-content > img#plot-plots-left-points-4-float-read-witches_sh003a_1002, 
+.tab-box input:checked#tab-plots-left-plot-type-points ~ input:checked#tab-plots-left-cpu-threads-4 ~ input:checked#tab-plots-left-bitdepth-half ~ input:checked#tab-plots-left-io-type-read ~ input:checked#tab-plots-left-source-witches_sh003a_1002 ~ .tab-content > img#plot-plots-left-points-4-half-read-witches_sh003a_1002, 
+.tab-box input:checked#tab-plots-left-plot-type-points ~ input:checked#tab-plots-left-cpu-threads-1 ~ input:checked#tab-plots-left-bitdepth-float ~ input:checked#tab-plots-left-io-type-write ~ input:checked#tab-plots-left-source-witches_sh003a_1002 ~ .tab-content > img#plot-plots-left-points-1-float-write-witches_sh003a_1002, 
+.tab-box input:checked#tab-plots-left-plot-type-points ~ input:checked#tab-plots-left-cpu-threads-1 ~ input:checked#tab-plots-left-bitdepth-half ~ input:checked#tab-plots-left-io-type-write ~ input:checked#tab-plots-left-source-witches_sh003a_1002 ~ .tab-content > img#plot-plots-left-points-1-half-write-witches_sh003a_1002, 
+.tab-box input:checked#tab-plots-left-plot-type-points ~ input:checked#tab-plots-left-cpu-threads-4 ~ input:checked#tab-plots-left-bitdepth-float ~ input:checked#tab-plots-left-io-type-write ~ input:checked#tab-plots-left-source-witches_sh003a_1002 ~ .tab-content > img#plot-plots-left-points-4-float-write-witches_sh003a_1002, 
+.tab-box input:checked#tab-plots-left-plot-type-points ~ input:checked#tab-plots-left-cpu-threads-4 ~ input:checked#tab-plots-left-bitdepth-half ~ input:checked#tab-plots-left-io-type-write ~ input:checked#tab-plots-left-source-witches_sh003a_1002 ~ .tab-content > img#plot-plots-left-points-4-half-write-witches_sh003a_1002 {
+    display: block;
+}
