@@ -20,9 +20,6 @@ class IncludeDirectivePreprocessor(Preprocessor, Directive.BaseDirective):
       (you can use negative number, where -1 indicate the last line).
       Or it can be multiple integer separated by a comma, which correspond each to an individual line.
     * ``encoding``: the file encoding used for reading.
-    * ``literal``:
-      will import the content and wraps it in a <div>. the value
-      are appened as attributes of the div tag.
 
     Here is the Markdown syntax:
     ::
