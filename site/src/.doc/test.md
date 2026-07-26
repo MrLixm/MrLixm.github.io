@@ -481,20 +481,20 @@ The url-preview directive:
     Develop your RAW photos with Saulala
 
 .. url-preview:: https://mrlixm.github.io/
-    :title: Hey that's me !
+    :title: Hey **that's** me :emoji:(cat-nerd) !
     :image: ../.static/images/cover-social.jpg
 
 .. url-preview:: https://mrlixm.github.io/
-    :title: Test without an image
+    :title: Test `without` an *image*
 
 
 .. url-preview:: https://mastodon.gamedev.place/@liamcollod
-    :title: Maston - Liam Collod
+    :title: Mastodon - Liam Collod
     :svg: ../.static/icons/mastodon.svg
     :color: var(--color-WW)
     :svg-size: 32
 
-    We test a path to a local svg file.
+    We test a path to a local svg file. And here is an [url in the description](https://mastodon.gamedev.place/@liamcollod).
 
 ### include
 

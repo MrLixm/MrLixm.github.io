@@ -129,10 +129,6 @@ class UrlPreviewDirective(Directive.BaseDirectiveBlock):
         node_master = ElementTree.SubElement(parent, "div")
         node_master.set("class", f"{self.cssclass_prefix}-box")
 
-        node_url = ElementTree.Element("a")
-        node_url.set("href", u_url)
-        node_url.set("class", "reference")
-
         node_div_image = ElementTree.Element("div")
         node_div_image.set("class", f"{self.cssclass_prefix}-image")
 
@@ -141,24 +137,32 @@ class UrlPreviewDirective(Directive.BaseDirectiveBlock):
 
         node_title = ElementTree.Element("div")
         node_title.set("class", f"{self.cssclass_prefix}-title")
-        self.parser.parseChunk(node_title, u_title)
+
+        node_title_link = ElementTree.Element("a")
+        node_title_link.set("href", u_url)
+        node_title_link.set("class", "reference")
+        self.parser.parseChunk(node_title_link, u_title)
 
         node_div_subtitle = ElementTree.Element("div")
         node_div_subtitle.set("class", f"{self.cssclass_prefix}-subtitle")
 
-        node_subtitle_url = ElementTree.Element("a")
-        node_subtitle_url.set("href", u_url)
-        node_subtitle_url.text = u_url
+        node_subtitle_link = ElementTree.Element("a")
+        node_subtitle_link.set("href", u_url)
+        node_subtitle_link.text = u_url
 
         node_content = ElementTree.Element("div")
         node_content.set("class", f"{self.cssclass_prefix}-description")
         if directive.content:
             self.parser.parseChunk(node_content, directive.content)
 
+        img_link = ElementTree.SubElement(node_div_image, "a")
+        img_link.set("href", u_url)
+        img_link.set("class", f"reference")
+
         # if path to image file is given
         if u_image:
             img_path = u_image
-            node_img = ElementTree.SubElement(node_div_image, "img")
+            node_img = ElementTree.SubElement(img_link, "img")
             node_img.set("src", img_path)
             # intentionally empty, this is a decorative image with no meaning
             node_img.set("alt", "")
@@ -187,18 +191,18 @@ class UrlPreviewDirective(Directive.BaseDirectiveBlock):
                     height=u_svg_size[1],
                 )
 
-            node_div_image.text = self.parser.md.htmlStash.store(svg_data)
+            img_link.text = self.parser.md.htmlStash.store(svg_data)
 
         # else use default icon whihs is already html formatted
         else:
-            node_div_image.text = self.parser.md.htmlStash.store(self._default_icon)
+            img_link.text = self.parser.md.htmlStash.store(self._default_icon)
 
         # layout nodes
 
-        node_master.append(node_url)
         node_master.append(node_div_image)
         node_master.append(node_div_details)
         node_div_details.append(node_title)
+        node_title.append(node_title_link)
         node_div_details.append(node_div_subtitle)
+        node_div_subtitle.append(node_subtitle_link)
         node_div_details.append(node_content)
-        node_div_subtitle.append(node_subtitle_url)
