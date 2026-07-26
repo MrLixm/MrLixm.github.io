@@ -92,7 +92,7 @@ Tab widget that stores the compression plots.
             justify-content: end;
             border: 1px solid var(--color-WW);
             border-radius: 0.5rem;
-            max-width: 10rem;
+            max-width: 11rem;
         }
 
         .tab-label {
