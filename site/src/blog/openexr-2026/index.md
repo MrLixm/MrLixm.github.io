@@ -829,8 +829,8 @@ So we can assume studios using it are all relying on custom proprietary tools an
 Deep was implemented in the OpenEXR format in the [2012 v2.0.0 major version](https://openexr.com/en/latest/news.html#april-9-2013-openexr-v2-0-released).
 
 .. url-preview:: https://www.fxguide.com/fxfeatured/the-art-of-deep-compositing/
-    :title:  The art of deep compositing 
-    :image: https://www.fxguide.com/wp-content/uploads/2014/02/deep_featured2.jpg
+    :title: The art of deep compositing 
+    :image: ./previews/fxguide.1402.deep_featured2.jpg
 
     A very detailed investigation on how deep came to life and was used in studio around
     the world around 2014.
@@ -843,7 +843,7 @@ Deep was implemented in the OpenEXR format in the [2012 v2.0.0 major version](ht
 
 .. url-preview:: https://openexr.com/en/latest/TheoryDeepPixels.html
     :title: Theory of Deep Samples
-    :image: https://openexr.com/en/latest/_static/openexr-horizontal-color.png
+    :image: ./previews/openexr-theory-deep-pixels.png
 
     This document derives the techniques for splitting and combining two non-solid samples of equal depth and thickness.
 
@@ -855,7 +855,7 @@ Deep was implemented in the OpenEXR format in the [2012 v2.0.0 major version](ht
 
 .. url-preview:: https://github.com/charlesangus/DeepC
     :title: charlesangus/DeepC - GitHub
-    :image: https://github.com/charlesangus/DeepC/blob/master/icons/anglerfish_icon_large.png?raw=true
+    :image: ./previews/charlesangus.deepc.png
 
     An open-source suite of deep compositing tools for Foundry's Nuke. Provide more
     compositing operations compatible with the deep workflow.
