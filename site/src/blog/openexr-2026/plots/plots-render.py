@@ -74,6 +74,10 @@ class BaseParameter(abc.ABC):
         return f"{self.name}-{self.value}"
 
 
+class OsParameter(BaseParameter):
+    name = "operating-system"
+
+
 class PlotTypeParameter(BaseParameter):
     name = "plot-type"
 
@@ -97,6 +101,7 @@ class BitdepthParameter(BaseParameter):
 @dataclasses.dataclass
 class ImageParameters:
     # XXX: order of field define order in the html doc !
+    os: OsParameter
     plot_type: PlotTypeParameter
     threads: ThreadsParameter
     bitdepth: BitdepthParameter
@@ -133,7 +138,9 @@ class PlotImage:
 
         base_name = path.stem.removeprefix("plot-")
         try:
-            plot_type, source, io_type, threads, bitdepth = base_name.split("-")
+            plot_type, source, io_type, threads, bitdepth, os_name = base_name.split(
+                "-"
+            )
         except ValueError:
             actual = base_name.split("-")
             raise ValueError(
@@ -143,6 +150,7 @@ class PlotImage:
         threads = str(int(threads[1:]) or 1)
 
         parameters = ImageParameters(
+            os=OsParameter(slugify(os_name)),
             plot_type=PlotTypeParameter(slugify(plot_type)),
             source=ImageSourceParameter(slugify(source)),
             io_type=IOTypeParameter(slugify(io_type)),
@@ -151,10 +159,9 @@ class PlotImage:
         )
         title = (
             f"A {plot_type} plot of the '{source}' exr image during {io_type} "
-            f"of the {bitdepth}-bitdepth exr with {threads} CPU threads."
+            f"of the {bitdepth}-bitdepth exr with {threads} CPU threads run on {os_name} OS."
         )
         return cls(
-            # TODO make path relative to site root
             path.relative_to(relative_root).as_posix(),
             title,
             title,
