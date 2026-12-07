@@ -46,6 +46,107 @@
     opacity: 0.6;
 }
 
+#compression-table {
+
+    dl {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 1rem 0.5rem;
+    }
+
+    dt {
+        display: grid;
+        gap: 4px;
+        align-items: center;
+        justify-content: start;
+        grid-template-columns: 1fr 1fr 1fr;
+        grid-template-rows: auto auto auto 2fr;
+
+        background-color: var(--bg-color-M);
+        border-radius: 1rem;
+        padding: 1rem;
+
+        :first-child {
+            grid-column: 1 / -2;
+        }
+
+        em {
+            font-weight: normal;
+            font-size: 0.7rem;
+            opacity: 0.5;
+        }
+
+    }
+
+    dd {
+        border: 1px solid var(--bg-color-M);
+        border-radius: 1rem;
+        padding: 1rem;
+    }
+
+    dt strong {
+        font-size: 1.8rem;
+        font-weight: bold;
+    }
+
+    .lossless {
+        border: 1px solid rgb(36, 79, 31);
+        color: rgb(102, 194, 99);
+    }
+
+    .lossy {
+        border: 1px solid rgb(98, 79, 38);
+        color: rgb(194, 146, 86);
+    }
+
+    .mixed {
+        border: 1px solid rgb(98, 79, 38);
+        color: rgb(102, 194, 99);
+    }
+
+    .unsupported {
+        display: block;
+        margin: 3px 0;
+        background-color: rgb(98, 38, 45);
+        color: rgb(199, 96, 96);
+        font-family: inherit;
+    }
+
+    .range {
+        display: block;
+        margin: 3px 0;
+        background-color: rgb(58, 70, 96);
+        color: rgb(133, 158, 204);
+        font-family: inherit;
+    }
+
+
+    .q-minimal {
+        background-color: rgb(42, 38, 98);
+        color: rgb(111, 96, 199);
+    }
+
+    .q-normal {
+        background-color: rgb(38, 64, 98);
+        color: rgb(69, 156, 210);
+    }
+
+    .q-good {
+        background-color: rgb(38, 89, 98);
+        color: rgb(69, 194, 210);
+    }
+
+    .q-high {
+        background-color: rgb(38, 98, 87);
+        color: rgb(69, 210, 172);
+    }
+
+    .q-highest {
+        background-color: rgb(38, 98, 50);
+        color: rgb(104, 215, 111);
+    }
+}
+
 /*
 Tab widget that stores the compression plots.
 */
