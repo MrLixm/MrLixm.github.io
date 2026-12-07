@@ -12,7 +12,7 @@
 }
 .src-md a.footnote-ref:before,
 .src-md a.footnote-backref:before,
-.src-md a:has(img):before,
+.src-md :not(.url-preview-title) > a:has(img, svg):before,
 .src-md h1 a:before,
 .src-md h2 a:before,
 .src-md h3 a:before,
@@ -368,6 +368,11 @@
     p {
         margin: 0;
     }
+
+    code {
+        font-size: inherit;
+        padding: 0 4px;
+    }
 }
 
 /* custom url-preview directive */
@@ -379,17 +384,14 @@
     margin: 0.5rem 0 1rem;
     transition: 0.25s;
 
-    > a {
-        /*trick from https://stackoverflow.com/a/67156294/13806195 */
-        position: absolute;
-        top: 0;
-        bottom: 0;
-        left: 0;
-        right: 0;
-    }
-
     p {
         margin: unset;
+        display: inline;
+    }
+
+    code.inline {
+        color: inherit;
+        background-color: var(--bg-color-M);
     }
 }
 .url-preview-box:hover {

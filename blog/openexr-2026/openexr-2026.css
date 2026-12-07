@@ -40,3 +40,231 @@
 
     }
 }
+.src-md .small-text {
+    font-size: 0.7rem;
+    font-style: italic;
+    opacity: 0.6;
+}
+
+#compression-table {
+
+    dl {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 1rem 0.5rem;
+    }
+
+    dt {
+        display: grid;
+        gap: 4px;
+        align-items: center;
+        justify-content: start;
+        grid-template-columns: 1fr 1fr 1fr;
+        grid-template-rows: auto auto auto 2fr;
+
+        background-color: var(--bg-color-M);
+        border-radius: 1rem;
+        padding: 1rem;
+
+        :first-child {
+            grid-column: 1 / -2;
+        }
+
+        em {
+            font-weight: normal;
+            font-size: 0.7rem;
+            opacity: 0.5;
+        }
+
+    }
+
+    dd {
+        border: 1px solid var(--bg-color-M);
+        border-radius: 1rem;
+        padding: 1rem;
+    }
+
+    dt strong {
+        font-size: 1.8rem;
+        font-weight: bold;
+    }
+
+    .lossless {
+        border: 1px solid rgb(36, 79, 31);
+        color: rgb(102, 194, 99);
+    }
+
+    .lossy {
+        border: 1px solid rgb(98, 79, 38);
+        color: rgb(194, 146, 86);
+    }
+
+    .mixed {
+        border: 1px solid rgb(98, 79, 38);
+        color: rgb(102, 194, 99);
+    }
+
+    .unsupported {
+        display: block;
+        margin: 3px 0;
+        background-color: rgb(98, 38, 45);
+        color: rgb(199, 96, 96);
+        font-family: inherit;
+    }
+
+    .range {
+        display: block;
+        margin: 3px 0;
+        background-color: rgb(58, 70, 96);
+        color: rgb(133, 158, 204);
+        font-family: inherit;
+    }
+
+
+    .q-minimal {
+        background-color: rgb(42, 38, 98);
+        color: rgb(111, 96, 199);
+    }
+
+    .q-normal {
+        background-color: rgb(38, 64, 98);
+        color: rgb(69, 156, 210);
+    }
+
+    .q-good {
+        background-color: rgb(38, 89, 98);
+        color: rgb(69, 194, 210);
+    }
+
+    .q-high {
+        background-color: rgb(38, 98, 87);
+        color: rgb(69, 210, 172);
+    }
+
+    .q-highest {
+        background-color: rgb(38, 98, 50);
+        color: rgb(104, 215, 111);
+    }
+}
+
+/*
+Tab widget that stores the compression plots.
+*/
+.tab-box {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    text-align: right;
+}
+.tab-box .tab-input {
+    position: absolute;
+    opacity: 0;
+}
+.tab-box .tabs {
+
+    --plot-tab-checked-bg-color: var(--color);
+    --plot-tab-checked-color: var(--bg-color);
+    --plot-tab-checked-font-weight: bold;
+    --plot-tab-checked-border-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    background-color: rgb(39, 39, 43);
+    border: 1px solid var(--color-WW);
+    padding: 1rem;
+    border-radius: 1rem;
+    box-shadow: rgba(0, 0, 0, 0.8) 0 0 50px;
+
+    .tab-row {
+        display: flex;
+        flex-direction: column;
+        align-items: end;
+
+        .tab-row-title {
+            padding: 5px 5px;
+            opacity: 0.5;
+        }
+
+        .tab-panels {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: end;
+            border: 1px solid var(--color-WW);
+            border-radius: 0.5rem;
+            max-width: 11rem;
+        }
+
+        .tab-label {
+            flex-grow: 1;
+            padding: 0.4rem;
+            cursor: pointer;
+            transition: background 0.5s, color 0.5s;
+            border-radius: 0.5rem;
+        }
+
+        .tab-label:hover {
+            background-color: var(--bg-color-MM);
+        }
+    }
+}
+.tab-box .tab-content > img {
+    display: none;
+    border-radius: 0.5rem;
+    border: 1px solid var(--color-WW);
+    box-shadow: rgba(0, 0, 0, 0.6) 0 0 50px;
+}
+/* override specific to the open-exr page */
+.plots {
+    display: flex;
+    gap: 1rem;
+    /* if 100 it slightly grow bigger and trigger horizontal overflow */
+    width: 99vw;
+    margin: 1rem calc(-50vw + 50%);
+    padding: 1rem 8vw;
+    position: relative;
+    font-size: 0.8rem;
+    background-color: unset;
+
+    .plots-right .tab-box {
+        flex-direction: row-reverse;
+        text-align: left;
+    }
+
+    .plots-right .tab-box .tab-row {
+        align-items: start;
+    }
+}
+@media screen and (max-width: 1500px) {
+    .plots .plots-right {
+        display: none;
+    }
+}
+@media screen and (max-width: 800px) {
+    .plots {
+        flex-direction: column;
+
+        .tab-box {
+            flex-direction: column;
+        }
+
+        .tab-box .tabs {
+            flex-direction: row;
+            flex-wrap: wrap;
+
+            .tab-row {
+                width: calc(50% - 1rem);
+            }
+
+            .tab-row:nth-child(5n) {
+                width: 100%;
+            }
+
+            .tab-panels {
+                max-width: unset;
+            }
+
+        }
+    }
+}

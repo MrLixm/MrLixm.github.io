@@ -462,7 +462,8 @@ from the RestructuredText language.</p>
 </code></pre></div>
 <h4 id="include"><a href="#include">include</a></h4>
 <p>Inject the content of a file in the Markdown document.</p>
-<p>If no option is provided, the content is assumed to be a Markdown document that need parsing.</p>
+<p>If no option is provided, the content is injected as is, which means the Markdown
+parser will parse it.</p>
 <p>Available options are:</p>
 <ul>
 <li><code class="inline">code</code>: the text will be wrapped in a superfence code blocks and the value will be appened to the header.</li>
@@ -472,9 +473,6 @@ from the RestructuredText language.</p>
   (you can use negative number, where -1 indicate the last line).
   Or it can be multiple integer separated by a comma, which correspond each to an individual line.</li>
 <li><code class="inline">encoding</code>: the file encoding used for reading.</li>
-<li><code class="inline">literal</code>:
-  will import the content and wraps it in a <div>. the value
-  are appened as attributes of the div tag.</li>
 </ul>
 <p>Example:</p>
 <div class="highlight"><pre><span></span><code><span class="p">..</span> <span class="ow">include</span><span class="p">::</span> myfile.py
@@ -523,11 +521,10 @@ having fetch using javascript.</p>
     Check my website &amp; blog. VFX, imaging and software development.
 </code></pre></div>
 <p>will render:</p>
-<div class="url-preview-box"><a class="reference" href="https://liamcollod.xyz"></a><div class="url-preview-image"><img alt="" src="../.static/images/cover-social.jpg" /></div>
+<div class="url-preview-box">
+<div class="url-preview-image"><a class="reference" href="https://liamcollod.xyz"><img alt="" src="../.static/images/cover-social.jpg" /></a></div>
 <div class="url-preview-details">
-<div class="url-preview-title">
-<p>Website - Liam Collod</p>
-</div>
+<div class="url-preview-title"><a class="reference" href="https://liamcollod.xyz"><p>Website - Liam Collod</p></a></div>
 <div class="url-preview-subtitle"><a href="https://liamcollod.xyz">https://liamcollod.xyz</a></div>
 <div class="url-preview-description">
 <p>Check my website &amp; blog. VFX, imaging and software development.</p>
@@ -861,7 +858,7 @@ page templates, but different <strong>variables</strong> which are:</p>
   
     
     <p>Static website <a href="."><i>hand-crafted</i></a> using 🐍 Python !
-      Last built on <i>2026-07-01T17:52</i> from commit <i><a href="https://github.com/MrLixm/MrLixm.github.io/commit/106c3ba" target="_blank">106c3ba</a></i></p>
+      Last built on <i>2026-12-08T00:41</i> from commit <i><a href="https://github.com/MrLixm/MrLixm.github.io/commit/8611dc8" target="_blank">8611dc8</a></i></p>
     <p>By using this website you agree black/trans/everyone's lives matter 🏳️‍🌈. Otherwise, fuck off.</p>
   
 </footer>

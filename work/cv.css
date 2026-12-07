@@ -123,6 +123,11 @@ div.l-cv-context svg {
     font-size: 1rem;
     text-align: left;
 }
+.fafo {
+    font-size: 1px;
+    opacity: 0;
+    margin: unset;
+}
 
 
 div.l-cv-xp-list {
@@ -244,7 +249,7 @@ div.l-cv-skills {
 
 div.l-cv-last {
     display: flex;
-    gap: 1rem;
+    gap: 2rem;
     justify-content: center;
 }
 @media screen and (max-width: 630px) {
@@ -254,7 +259,7 @@ div.l-cv-last {
 
     }
 }
-div.l-cv-projects-box li {
+div.l-cv-projects-box p {
     margin: unset;
 }
 
