@@ -95,6 +95,25 @@ div.button img:hover {
     transform: scale(1.2);
 }
 
+div.button .email-address {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    font-weight: bold;
+    font-size: 1.5rem;
+    text-align: center;
+
+    margin: 0.5rem;
+
+    p {
+        background-color: var(--color);
+        color: var(--bg-color);
+        padding: 0 0.2rem;
+    }
+
+}
+
 @media screen and (max-width: 630px) {
     div.buttons {
         flex-direction: column;
