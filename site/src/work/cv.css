@@ -244,7 +244,7 @@ div.l-cv-skills {
 
 div.l-cv-last {
     display: flex;
-    gap: 1rem;
+    gap: 2rem;
     justify-content: center;
 }
 @media screen and (max-width: 630px) {
@@ -254,7 +254,7 @@ div.l-cv-last {
 
     }
 }
-div.l-cv-projects-box li {
+div.l-cv-projects-box p {
     margin: unset;
 }
 
