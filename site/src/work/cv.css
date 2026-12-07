@@ -123,6 +123,11 @@ div.l-cv-context svg {
     font-size: 1rem;
     text-align: left;
 }
+.fafo {
+    font-size: 1px;
+    opacity: 0;
+    margin: unset;
+}
 
 
 div.l-cv-xp-list {
