@@ -17,8 +17,8 @@ dependencies = [
     "lxml>=6.0.2",
 ]
 
-[tool.uv]
-dev-dependencies = [
-    "black>=24.10.0",
-    "pytest>=8.3.5",
+[dependency-groups]
+dev = [
+    "black>=26.10.1",
+    "pytest>=9.2.0",
 ]
