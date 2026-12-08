@@ -1,0 +1,31 @@
+{% extends ".base.html" %}
+{% block stylesheets %}
+  {{ super() }}
+  {%- for font_stylesheet_path in include_script_output("list-fonts.py", resolve=False).keys() %}
+    <link rel="stylesheet" href="/{{ font_stylesheet_path.as_posix() }}"/>
+  {%- endfor %}
+{% endblock %}
+{% block main %}
+  <article class="read-area" data-pagefind-ignore>
+    <h1>{{ Page.title }}</h1>
+    <p>{{ Page.metadata.description }}</p>
+    {%- for font_family_names in include_script_output("list-fonts.py", resolve=False).values() %}
+      {% for font_family_name in font_family_names %}
+        <div style="font-family: '{{ font_family_name|e }}'">
+          <h2>{{ font_family_name }}</h2>
+          <p class="showcase-a">qwertyuiopasdfghjklzxcvbnm 0123 !@?;# i·e a·e àéïô</p>
+          <p class="showcase-b">Some placeholder text - BIG TEXT</p>
+          <p class="showcase-c">Some placeholder text - MED TEXT</p>
+          <p class="showcase-d">Some placeholder text - NORM TEXT</p>
+          <div class="weight-list">
+            <p style="font-weight: 800">W800</p>
+            <p style="font-weight: 700">W700</p>
+            <p style="font-weight: 500">W500</p>
+            <p style="font-weight: 400">W400</p>
+            <p style="font-weight: 300">W300</p>
+          </div>
+        </div>
+      {%- endfor %}
+    {%- endfor %}
+  </article>
+{% endblock %}
