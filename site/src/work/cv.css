@@ -5,6 +5,13 @@ body {
     #0D1117;
     background-blend-mode: overlay;
 }
+@media print {
+    body {
+        background: radial-gradient(59.74% 80.93% at 18.66% 3.98%, rgba(63, 255, 186, 0.20) 0%, rgba(0, 0, 0, 0.00) 100%),
+        radial-gradient(74.49% 50% at 50% 50%, rgba(128, 246, 225, 0.12) 0%, rgba(0, 0, 0, 0.12) 100%),
+        #0D1117;
+    }
+}
 
 .read-area {
     margin-top: 5rem;
