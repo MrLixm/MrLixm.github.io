@@ -43,7 +43,7 @@
 <header data-pf-theme="{{ Page.metadata.color_scheme or "dark" }}">
   {% block header %}
     <div id="site-name">
-      <img src="{{ ".static/icons/logo-lixm-outlines.svg"|mkpagerel }}" alt="my diamond-shape logo; quite minimalisitic." width="32px" height="32px">
+      <img src="{{ ".static/icons/logo-lixm-outlines-dark.svg"|mkpagerel if Page.metadata.color_scheme == "light" else ".static/icons/logo-lixm-outlines.svg"|mkpagerel }}" alt="my diamond-shape logo; quite minimalisitic." width="32px" height="32px">
       <a href="{{ "index.html"|mkpagerel|prettylink }}"><span>Liam Collod</span></a>
     </div>
     <nav class="main-nav" aria-label="Main menu">
