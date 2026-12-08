@@ -101,6 +101,8 @@ def read_page(
         description=src_metadata.pop("description", ""),
         date_created=date_created,
         date_modified=date_modified,
+        color_scheme=src_metadata.pop("color-scheme", None),
+        # XXX: must be last as we pop() the dict
         extras=src_metadata,
     )
 

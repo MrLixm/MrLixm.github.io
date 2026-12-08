@@ -3,6 +3,7 @@ import datetime
 import enum
 import logging
 from typing import Any
+from typing import Literal
 
 LOGGER = logging.getLogger(__name__)
 
@@ -45,6 +46,9 @@ class PageMetadata:
     date_created: datetime.datetime | None = None
     # https://www.dublincore.org/specifications/dublin-core/dcmi-terms/#http%3a%2f%2fpurl.org%2fdc%2felements%2f1.1%2fdate
     date_modified: datetime.datetime | None = None
+
+    color_scheme: Literal["dark", "light"] | None = None
+
     extras: dict[str, str] = dataclasses.field(default_factory=dict)
 
     def get(self, name: str) -> Any:

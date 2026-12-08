@@ -194,6 +194,7 @@ Those are the fields that are understood as page metadata:
 | `description`   | Short, human-readable summary of the page content. See <https://ogp.me/#optional>                                                                                                  |
 | `date-created`  | Date at which the page was created. Format is `YYYY-MM-DDThh:mm`. See <https://en.wikipedia.org/wiki/ISO_8601>                                                                     |
 | `date-modified` | Date at which the page was last modified. Format is `YYYY-MM-DDThh:mm`. See <https://en.wikipedia.org/wiki/ISO_8601>                                                               |
+| `color-scheme`  | Either "dark" or "light", must match the overall color scheme used to style the page (css stylesheet). This currently only affect the search bar.                                  |
 | `template`      | Relative file path to the html template to use for rendering the page.                                                                                                             |
 | `stylesheets`   | Comma separated list of stylesheet path relative to the page. Prefix with a + to inherit the parent stylesheets.                                                                   |
 | `status`        | either `published` (default); `unlisted` or `unpublished`.                                                                                                                         |
@@ -202,7 +203,7 @@ Those are the fields that are understood as page metadata:
 !!! important
     None of the field are when read by the code mandatory but:
 
-    - `date_created` is required when using Shelf and parsing children pages by last created.
+    - `date-created` is required when using Shelf and parsing children pages by last created.
     - `template` is required when building the page to html
 
 Some extra fields may be used depending on the context (whose existence is
