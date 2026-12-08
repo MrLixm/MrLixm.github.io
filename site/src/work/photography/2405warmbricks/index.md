@@ -4,6 +4,7 @@
 :image: 240604_negscan2405.793.v0001.jpg
 :date-created: 2024-06-06T11:42
 :stylesheets: +2405warmbricks.css,../../../.static/fonts/BBBManifontGrotesk/BBBManifontGrotesk.css,
+:color-scheme: light
 
 .. image-gallery::
     :left: image1, label1

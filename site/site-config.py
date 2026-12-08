@@ -52,8 +52,7 @@ DEFAULT_MARKDOWN_SETTINGS = {
     },
 }
 
+# see https://pagefind.app/docs/components/searchbox/
 PAGEFIND_CONFIG = {
-    "element": "#search",
-    "showSubResults": True,
-    "showImages": False,
+    "show-sub-results": True,
 }

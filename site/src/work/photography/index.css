@@ -15,10 +15,11 @@
 * {
     box-sizing: border-box;
 }
-header {
-    --pagefind-ui-background: var(--bg-color);
-    --pagefind-ui-border: var(--color);
-    --pagefind-ui-border-radius: 0;
+header pagefind-searchbox {
+    --pf-background: var(--bg-color);
+    --pf-hover: rgb(23, 108, 50);
+    --pf-border: var(--color);
+    --pf-border-radius: 0;
 }
 
 body {

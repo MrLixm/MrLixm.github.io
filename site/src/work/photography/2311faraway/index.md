@@ -4,6 +4,7 @@
 :image: 240426_negscan24.709.v0003.jpg
 :date-created: 2024-04-27T12:07
 :stylesheets: +2311faraway.css
+:color-scheme: light
 
 .. image-gallery::
     :left: image3, label3, image1, label1, image2, label2

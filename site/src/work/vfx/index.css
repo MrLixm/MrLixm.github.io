@@ -16,7 +16,7 @@ body {
 }
 header {
 
-    div#search {
+    pagefind-searchbox {
         top: 20px;
     }
 

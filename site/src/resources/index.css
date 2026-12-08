@@ -10,11 +10,10 @@ body {
 a, a:visited, a:hover {
     color: inherit;
 }
-header {
-    --pagefind-ui-background: rgb(4, 17, 6);
-    --pagefind-ui-border: rgb(19, 168, 54);;
-    --pagefind-ui-drawer-background: rgb(2, 8, 2);
-    --pagefind-ui-border-radius: 0px;
+header pagefind-searchbox {
+    --pf-background: rgb(4, 17, 6);
+    --pf-border: rgb(19, 168, 54);;
+    --pf-border-radius: 0px;
 }
 
 header #site-name {

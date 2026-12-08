@@ -36,11 +36,11 @@
   <link rel="stylesheet" href="{{ stylesheet }}" />
   {% endfor %}
   {% endblock %}
-  <link href="/pagefind/pagefind-ui.css" rel="stylesheet">
-  <script src="/pagefind/pagefind-ui.js"></script>
+  <link href="/pagefind/pagefind-component-ui.css" rel="stylesheet">
+  <script src="/pagefind/pagefind-component-ui.js" type="module"></script>
 </head>
 <body>
-<header>
+<header data-pf-theme="{{ Page.metadata.color_scheme or "dark" }}">
   {% block header %}
     <div id="site-name">
       <img src="{{ ".static/icons/logo-lixm-outlines.svg"|mkpagerel }}" alt="my diamond-shape logo; quite minimalisitic." width="32px" height="32px">
@@ -58,16 +58,7 @@
         {% endfor %}
       </ul>
     </nav>
-    <div id="search"></div>
-    <script>
-        window.addEventListener('DOMContentLoaded', (event) => {
-            new PagefindUI({
-            {% for k, v in Config.PAGEFIND_CONFIG.items() %}
-                {{ k }}: {{ v|tojson }},
-            {% endfor %}
-            });
-        });
-    </script>
+    <pagefind-searchbox{% for k, v in Config.PAGEFIND_CONFIG.items() %} {{ k }}={{ v|tojson }}{% endfor %}></pagefind-searchbox>
   {% endblock %}
 </header>
 <main>
