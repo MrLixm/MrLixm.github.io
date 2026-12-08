@@ -7,7 +7,6 @@ from lxmsite._utils import slugify
 from lxmsite._utils import mkpagerel
 from lxmsite._utils import mksiterel
 
-
 LOGGER = logging.getLogger(__name__)
 
 

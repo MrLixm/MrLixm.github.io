@@ -9,7 +9,6 @@ from lxmsite import PageMetadata
 from lxmsite import PageStatus
 from ._utils import mkpagerel
 
-
 LOGGER = logging.getLogger(__name__)
 
 

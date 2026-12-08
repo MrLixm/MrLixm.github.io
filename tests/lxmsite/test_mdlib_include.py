@@ -86,16 +86,14 @@ some paragraph
 def test__IncludeDirectivePreprocessor__nested_markdown(tmp_path):
 
     file1path = tmp_path / "file1.md"
-    file1path.write_text(
-        """
+    file1path.write_text("""
 **hello** from file1
 
 ## other title
 
 and some footer
 this line MUST BE ommitted
-"""
-    )
+""")
 
     text1 = """
 some heading

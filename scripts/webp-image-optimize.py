@@ -12,7 +12,6 @@ if str(LIBS_DIR) not in sys.path:
 
 import lxmsite
 
-
 OIIOTOOL = Path(os.environ["OIIOTOOL"])
 assert OIIOTOOL.exists(), OIIOTOOL
 
