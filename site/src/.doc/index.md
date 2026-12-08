@@ -665,6 +665,18 @@ actually a function to call with the script path (relative to the template):
 </div>
 ```
 
+The `include_script_output` function also have an addition `resolve` argument which expect
+a boolean and specify if the returned string by the script is a jinja template that need 
+to be rendered.
+
+```html
+/* example where we return a dict in the scrip[t generate() function */
+<div>
+    {{ include_script_output("script_name.py", False)["some key"] }}
+</div>
+```
+
+
 ### cross-referencing
 
 How to link to other html pages or static content ?
