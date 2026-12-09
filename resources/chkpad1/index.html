@@ -42,11 +42,11 @@
   <link rel="stylesheet" href="../../.static/fonts/Tiny5/Tiny5.css" />
   
   
-  <link href="/pagefind/pagefind-ui.css" rel="stylesheet">
-  <script src="/pagefind/pagefind-ui.js"></script>
+  <link href="/pagefind/pagefind-component-ui.css" rel="stylesheet">
+  <script src="/pagefind/pagefind-component-ui.js" type="module"></script>
 </head>
 <body>
-<header>
+<header data-pf-theme="dark">
   
     <div id="site-name">
       <img src="../../.static/icons/logo-lixm-outlines.svg" alt="my diamond-shape logo; quite minimalisitic." width="32px" height="32px">
@@ -85,20 +85,7 @@
         
       </ul>
     </nav>
-    <div id="search"></div>
-    <script>
-        window.addEventListener('DOMContentLoaded', (event) => {
-            new PagefindUI({
-            
-                element: "#search",
-            
-                showSubResults: true,
-            
-                showImages: false,
-            
-            });
-        });
-    </script>
+    <pagefind-searchbox show-sub-results=true></pagefind-searchbox>
   
 </header>
 <main>
@@ -106,8 +93,8 @@
     <section id="article-header">
         <p id="post-category" title="the post category">asset</p>
       <div class="metadata-tags">
-          <pre class="metadata-tag" title="a post keyword" style="animation-delay: 0.2s">film-photography</pre>
-          <pre class="metadata-tag" title="a post keyword" style="animation-delay: 0.3s">color-science</pre>
+          <pre class="metadata-tag" title="a post keyword" style="animation-delay: 0.1s">film-photography</pre>
+          <pre class="metadata-tag" title="a post keyword" style="animation-delay: 0.9s">color-science</pre>
       </div>
       <h1>film-vs-digital asset chkpad1</h1>
         <p id="post-description" title="the post description">assets for comparison of film photography rendering against arbitrary digital photography rendering</p>
@@ -176,7 +163,7 @@ as it could be replaced in the future.</p>
     </a>
     
     <p>Static website <a href="../../.doc/"><i>hand-crafted</i></a> using 🐍 Python !
-      Last built on <i>2026-12-08T00:41</i> from commit <i><a href="https://github.com/MrLixm/MrLixm.github.io/commit/8611dc8" target="_blank">8611dc8</a></i></p>
+      Last built on <i>2026-12-09T12:46</i> from commit <i><a href="https://github.com/MrLixm/MrLixm.github.io/commit/f9b6bc1" target="_blank">f9b6bc1</a></i></p>
     <p>By using this website you agree black/trans/everyone's lives matter 🏳️‍🌈. Otherwise, fuck off.</p>
   
 </footer>

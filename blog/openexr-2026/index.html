@@ -45,11 +45,11 @@
   <link rel="stylesheet" href="plots-right.css" />
   
   
-  <link href="/pagefind/pagefind-ui.css" rel="stylesheet">
-  <script src="/pagefind/pagefind-ui.js"></script>
+  <link href="/pagefind/pagefind-component-ui.css" rel="stylesheet">
+  <script src="/pagefind/pagefind-component-ui.js" type="module"></script>
 </head>
 <body>
-<header>
+<header data-pf-theme="dark">
   
     <div id="site-name">
       <img src="../../.static/icons/logo-lixm-outlines.svg" alt="my diamond-shape logo; quite minimalisitic." width="32px" height="32px">
@@ -88,20 +88,7 @@
         
       </ul>
     </nav>
-    <div id="search"></div>
-    <script>
-        window.addEventListener('DOMContentLoaded', (event) => {
-            new PagefindUI({
-            
-                element: "#search",
-            
-                showSubResults: true,
-            
-                showImages: false,
-            
-            });
-        });
-    </script>
+    <pagefind-searchbox show-sub-results=true></pagefind-searchbox>
   
 </header>
 <main>
@@ -115,8 +102,8 @@
             <hr>
           </div>
           <div class="metadata-tags">
-            <pre class="metadata-tag floating-up" title="a post keyword" style="animation-delay: 0.5s">vfx</pre>
-            <pre class="metadata-tag floating-up" title="a post keyword" style="animation-delay: 0.4s">image-processing</pre>
+            <pre class="metadata-tag floating-up" title="a post keyword" style="animation-delay: 0.9s">vfx</pre>
+            <pre class="metadata-tag floating-up" title="a post keyword" style="animation-delay: 0.5s">image-processing</pre>
           </div>
         </section>
         <span id="article-header-decoration"></span>
@@ -1714,29 +1701,29 @@ but let's check a few example.</p>
 <p>This is probably my most used command, including for non-exr files, because it allows
 you to very quickly get an overall look at <em>everything</em> stored in the image.</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># this will display condensed information</span>
-oiiotool<span class="w"> </span>--info<span class="w"> </span><span class="s2">&quot;image.exr&quot;</span>
+oiiotool<span class="w"> </span>--info<span class="w"> </span><span class="s2">"image.exr"</span>
 <span class="c1"># this will also display metadata</span>
-oiiotool<span class="w"> </span>--info<span class="w"> </span>-v<span class="w"> </span><span class="s2">&quot;image.exr&quot;</span>
+oiiotool<span class="w"> </span>--info<span class="w"> </span>-v<span class="w"> </span><span class="s2">"image.exr"</span>
 <span class="c1"># this will display everything for every part of the exr</span>
-oiiotool<span class="w"> </span>--info<span class="w"> </span>-v<span class="w"> </span>-a<span class="w"> </span><span class="s2">&quot;image.exr&quot;</span>
+oiiotool<span class="w"> </span>--info<span class="w"> </span>-v<span class="w"> </span>-a<span class="w"> </span><span class="s2">"image.exr"</span>
 </code></pre></div>
 <p>Here's a truncated example output of <code class="inline">--info -v -a</code>:</p>
 <div class="highlight"><pre><span></span><code>image.exr<span class="w"> </span>:<span class="w"> </span><span class="m">2048</span><span class="w"> </span>x<span class="w"> </span><span class="m">1080</span>,<span class="w"> </span><span class="m">5</span><span class="w"> </span>channel,<span class="w"> </span>half<span class="w"> </span>openexr
 <span class="w">    </span><span class="m">3</span><span class="w"> </span>subimages:<span class="w"> </span>2048x1080<span class="w"> </span><span class="o">[</span>h,h,h,h,h<span class="o">]</span>,<span class="w"> </span>2048x1080<span class="w"> </span><span class="o">[</span>h<span class="o">]</span>,<span class="w"> </span>2048x1080<span class="w"> </span><span class="o">[</span>h,h,h<span class="o">]</span>
 <span class="w"> </span>subimage<span class="w">  </span><span class="m">0</span>:<span class="w"> </span><span class="m">2048</span><span class="w"> </span>x<span class="w"> </span><span class="m">1080</span>,<span class="w"> </span><span class="m">5</span><span class="w"> </span>channel,<span class="w"> </span>half<span class="w"> </span>openexr
 <span class="w">    </span>channel<span class="w"> </span>list:<span class="w"> </span>R,<span class="w"> </span>G,<span class="w"> </span>B,<span class="w"> </span>A,<span class="w"> </span>luma
-<span class="w">    </span>compression:<span class="w"> </span><span class="s2">&quot;zips&quot;</span>
-<span class="w">    </span>DateTime:<span class="w"> </span><span class="s2">&quot;2026:02:13 23:05:59&quot;</span>
-<span class="w">    </span>name:<span class="w"> </span><span class="s2">&quot;subimage00&quot;</span>
+<span class="w">    </span>compression:<span class="w"> </span><span class="s2">"zips"</span>
+<span class="w">    </span>DateTime:<span class="w"> </span><span class="s2">"2026:02:13 23:05:59"</span>
+<span class="w">    </span>name:<span class="w"> </span><span class="s2">"subimage00"</span>
 <span class="w">    </span>PixelAspectRatio:<span class="w"> </span><span class="m">1</span>
 <span class="w">    </span>screenWindowCenter:<span class="w"> </span><span class="m">0</span>,<span class="w"> </span><span class="m">0</span>
 <span class="w">    </span>screenWindowWidth:<span class="w"> </span><span class="m">1</span>
-<span class="w">    </span>Software:<span class="w"> </span><span class="s2">&quot;OpenImageIO 3.1.10.0 : 09078EFEE7B261D80CCE7E6FBCD789E38D728421&quot;</span>
-<span class="w">    </span>oiio:ColorSpace:<span class="w"> </span><span class="s2">&quot;lin_rec709&quot;</span>
-<span class="w">    </span>oiio:subimagename:<span class="w"> </span><span class="s2">&quot;subimage00&quot;</span>
+<span class="w">    </span>Software:<span class="w"> </span><span class="s2">"OpenImageIO 3.1.10.0 : 09078EFEE7B261D80CCE7E6FBCD789E38D728421"</span>
+<span class="w">    </span>oiio:ColorSpace:<span class="w"> </span><span class="s2">"lin_rec709"</span>
+<span class="w">    </span>oiio:subimagename:<span class="w"> </span><span class="s2">"subimage00"</span>
 <span class="w">    </span>oiio:subimages:<span class="w"> </span><span class="m">3</span>
 <span class="w">    </span>openexr:chunkCount:<span class="w"> </span><span class="m">1080</span>
-<span class="w">    </span>openexr:lineOrder:<span class="w"> </span><span class="s2">&quot;increasingY&quot;</span>
+<span class="w">    </span>openexr:lineOrder:<span class="w"> </span><span class="s2">"increasingY"</span>
 <span class="w"> </span>subimage<span class="w">  </span><span class="m">1</span>:<span class="w"> </span>...
 </code></pre></div>
 <div class="admonition tip">
@@ -1748,13 +1735,13 @@ explorer ! I have a <a href="../windows-explorer-context-menu">whole blog post o
 <h4 id="oiiotool-convert-from-exr"><a href="#oiiotool-convert-from-exr">oiiotool - convert from exr</a></h4>
 <p>The most basic oiiotool command to convert from one format to another:</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># oiiotool {input path} -o {output path}</span>
-oiiotool<span class="w"> </span><span class="s2">&quot;image.exr&quot;</span><span class="w"> </span>-o<span class="w"> </span><span class="s2">&quot;image.jpg&quot;</span>
+oiiotool<span class="w"> </span><span class="s2">"image.exr"</span><span class="w"> </span>-o<span class="w"> </span><span class="s2">"image.jpg"</span>
 </code></pre></div>
 <div class="admonition hint">
 <p class="admonition-title">compression</p>
 <p>You can control the jpeg compression by setting attributes before writing:</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># have a high-quality jpeg with not a lot of compression:</span>
-oiiotool<span class="w"> </span><span class="s2">&quot;image.exr&quot;</span><span class="w"> </span>--compression<span class="w"> </span><span class="s2">&quot;jpeg:90&quot;</span><span class="w"> </span>--attrib<span class="w"> </span><span class="s2">&quot;jpeg:subsampling&quot;</span><span class="w"> </span><span class="s2">&quot;4:4:4&quot;</span><span class="w"> </span>-o<span class="w"> </span><span class="s2">&quot;image.jpg&quot;</span>
+oiiotool<span class="w"> </span><span class="s2">"image.exr"</span><span class="w"> </span>--compression<span class="w"> </span><span class="s2">"jpeg:90"</span><span class="w"> </span>--attrib<span class="w"> </span><span class="s2">"jpeg:subsampling"</span><span class="w"> </span><span class="s2">"4:4:4"</span><span class="w"> </span>-o<span class="w"> </span><span class="s2">"image.jpg"</span>
 </code></pre></div>
 </div>
 <p>However, this command doesn't perform any color-management and our not-display-ready
@@ -1764,7 +1751,7 @@ we put in the exr and how it's supposed to be displayed.</p>
 <p>In my case it's a linear-sRGB exr and if I want a display-ready sRGB image I will just
 need to apply the transfer function:</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># oiiotool {input path} --colorconvert {src colorspace} {dst colorspace} -o {output path}</span>
-oiiotool<span class="w"> </span><span class="s2">&quot;image.exr&quot;</span><span class="w"> </span>--colorconvert<span class="w"> </span>lin_srgb<span class="w"> </span>srgb_display<span class="w"> </span>-o<span class="w"> </span><span class="s2">&quot;image.jpg&quot;</span>
+oiiotool<span class="w"> </span><span class="s2">"image.exr"</span><span class="w"> </span>--colorconvert<span class="w"> </span>lin_srgb<span class="w"> </span>srgb_display<span class="w"> </span>-o<span class="w"> </span><span class="s2">"image.jpg"</span>
 
 <span class="c1"># in the above we are using oiiotool default OCIO config, you can check the available</span>
 <span class="c1"># colorspace with:</span>
@@ -1778,17 +1765,17 @@ By default, only the RGB channels are saved (jpg have no alpha).</p>
 <p>If our exr is multi-part, you need to know the name/index of the part to keep:</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># get the number of subimages</span>
 <span class="c1"># you can add -v to have the subimage names</span>
-oiiotool<span class="w"> </span>--info<span class="w"> </span>-a<span class="w"> </span><span class="s2">&quot;image.exr&quot;</span>
+oiiotool<span class="w"> </span>--info<span class="w"> </span>-a<span class="w"> </span><span class="s2">"image.exr"</span>
 
 <span class="c1"># take subimage 2 and write it to the jpg</span>
-oiiotool<span class="w"> </span><span class="s2">&quot;image.exr&quot;</span><span class="w"> </span>--subimage<span class="w"> </span><span class="m">2</span><span class="w"> </span>--colorconvert<span class="w"> </span>lin_srgb<span class="w"> </span>srgb_display<span class="w"> </span>-o<span class="w"> </span><span class="s2">&quot;image.jpg&quot;</span>
+oiiotool<span class="w"> </span><span class="s2">"image.exr"</span><span class="w"> </span>--subimage<span class="w"> </span><span class="m">2</span><span class="w"> </span>--colorconvert<span class="w"> </span>lin_srgb<span class="w"> </span>srgb_display<span class="w"> </span>-o<span class="w"> </span><span class="s2">"image.jpg"</span>
 </code></pre></div>
 <p>If our exr is multi-channel, you need to know the name of the channels to keep:</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># get the channel names</span>
-oiiotool<span class="w"> </span>--info<span class="w"> </span>-v<span class="w"> </span><span class="s2">&quot;image.exr&quot;</span>
+oiiotool<span class="w"> </span>--info<span class="w"> </span>-v<span class="w"> </span><span class="s2">"image.exr"</span>
 
 <span class="c1"># extract specific channels to the jpg</span>
-oiiotool<span class="w"> </span><span class="s2">&quot;image.exr&quot;</span><span class="w"> </span>--ch<span class="w"> </span><span class="s2">&quot;R=diffuse.red,G=diffuse.green,B=diffuse.blue&quot;</span><span class="w"> </span>--colorconvert<span class="w"> </span>lin_srgb<span class="w"> </span>srgb_display<span class="w"> </span>-o<span class="w"> </span><span class="s2">&quot;image.jpg&quot;</span>
+oiiotool<span class="w"> </span><span class="s2">"image.exr"</span><span class="w"> </span>--ch<span class="w"> </span><span class="s2">"R=diffuse.red,G=diffuse.green,B=diffuse.blue"</span><span class="w"> </span>--colorconvert<span class="w"> </span>lin_srgb<span class="w"> </span>srgb_display<span class="w"> </span>-o<span class="w"> </span><span class="s2">"image.jpg"</span>
 <span class="c1"># ⚠️ make sure the channel names are correct because there will be no warning if they are incorrect !</span>
 </code></pre></div>
 <p>And if you are wondering how to get each part written as a separate file, <a href="https://openimageio.readthedocs.io/en/v3.1.8.0/oiiotool.html#split-a-multi-image-file-into-separate-files">the oiiotool
@@ -1797,23 +1784,23 @@ already have an example you can check.</p>
 <h4 id="oiiotool-convert-to-exr"><a href="#oiiotool-convert-to-exr">oiiotool - convert to exr</a></h4>
 <p>And for the other way around, pretty much the same logic and problematics:</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># oiiotool {input path} -o {output path}</span>
-oiiotool<span class="w"> </span><span class="s2">&quot;image.jpg&quot;</span><span class="w"> </span>-o<span class="w"> </span><span class="s2">&quot;image.exr&quot;</span>
+oiiotool<span class="w"> </span><span class="s2">"image.jpg"</span><span class="w"> </span>-o<span class="w"> </span><span class="s2">"image.exr"</span>
 <span class="c1"># if we check the default exr configuration:</span>
-oiiotool<span class="w"> </span>--info<span class="w"> </span>-v<span class="w"> </span><span class="s2">&quot;image.exr&quot;</span>
+oiiotool<span class="w"> </span>--info<span class="w"> </span>-v<span class="w"> </span><span class="s2">"image.exr"</span>
 <span class="c1"># ... 3 channel, half openexr</span>
 <span class="c1">#     channel list: R, G, B</span>
-<span class="c1">#     compression: &quot;zip&quot;</span>
+<span class="c1">#     compression: "zip"</span>
 <span class="c1">#     ...</span>
 </code></pre></div>
 <p>The above is incorrect because again there is no proper colorspace conversion. We need
 to at least linearise the jpeg input before storing it in the exr.</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># oiiotool {input path} --colorconvert {src colorspace} {dst colorspace} -o {output path}</span>
-oiiotool<span class="w"> </span><span class="s2">&quot;image.jpg&quot;</span><span class="w"> </span>--colorconvert<span class="w"> </span>srgb_display<span class="w"> </span>lin_srgb<span class="w"> </span>-o<span class="w"> </span><span class="s2">&quot;image.jpg&quot;</span>
+oiiotool<span class="w"> </span><span class="s2">"image.jpg"</span><span class="w"> </span>--colorconvert<span class="w"> </span>srgb_display<span class="w"> </span>lin_srgb<span class="w"> </span>-o<span class="w"> </span><span class="s2">"image.jpg"</span>
 </code></pre></div>
 <p>And how we can fine-tune our exr configuration:</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># we want a tiled float exr, with dwaa compression</span>
-<span class="c1"># ! this a kind of &quot;mix-it-all example&quot; which is not optimized</span>
-oiiotool<span class="w"> </span><span class="s2">&quot;image.jpg&quot;</span><span class="w"> </span>--compression<span class="w"> </span><span class="s2">&quot;dwaa:30&quot;</span><span class="w"> </span>-d<span class="w"> </span>float<span class="w"> </span>--tile<span class="w"> </span><span class="m">16</span><span class="w"> </span><span class="m">16</span><span class="w"> </span>--colorconvert<span class="w"> </span>srgb_display<span class="w"> </span>lin_srgb<span class="w"> </span>-o<span class="w"> </span><span class="s2">&quot;image.jpg&quot;</span>
+<span class="c1"># ! this a kind of "mix-it-all example" which is not optimized</span>
+oiiotool<span class="w"> </span><span class="s2">"image.jpg"</span><span class="w"> </span>--compression<span class="w"> </span><span class="s2">"dwaa:30"</span><span class="w"> </span>-d<span class="w"> </span>float<span class="w"> </span>--tile<span class="w"> </span><span class="m">16</span><span class="w"> </span><span class="m">16</span><span class="w"> </span>--colorconvert<span class="w"> </span>srgb_display<span class="w"> </span>lin_srgb<span class="w"> </span>-o<span class="w"> </span><span class="s2">"image.jpg"</span>
 </code></pre></div>
 <h3 id="programmatic-conversion-with-python"><a href="#programmatic-conversion-with-python">programmatic conversion with Python</a></h3>
 <p>We are going to use the same <a href="https://openimageio.readthedocs.io">OpenImageIO</a> library 
@@ -2223,7 +2210,7 @@ of other libraries like <a href="https://openimageio.readthedocs.io/">OpenImageI
     </a>
     
     <p>Static website <a href="../../.doc/"><i>hand-crafted</i></a> using 🐍 Python !
-      Last built on <i>2026-12-08T00:41</i> from commit <i><a href="https://github.com/MrLixm/MrLixm.github.io/commit/8611dc8" target="_blank">8611dc8</a></i></p>
+      Last built on <i>2026-12-09T12:46</i> from commit <i><a href="https://github.com/MrLixm/MrLixm.github.io/commit/f9b6bc1" target="_blank">f9b6bc1</a></i></p>
     <p>By using this website you agree black/trans/everyone's lives matter 🏳️‍🌈. Otherwise, fuck off.</p>
   
 </footer>

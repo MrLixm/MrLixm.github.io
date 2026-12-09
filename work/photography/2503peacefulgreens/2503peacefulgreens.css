@@ -1,0 +1,16 @@
+body {
+    /*https://csshero.org/mesher/*/
+    background-color: #3f6862;
+    background-image: url("../noise.svg"),
+    radial-gradient(at 27% 7%, hsl(231, 33%, 8%) 0px, transparent 50%),
+    radial-gradient(at 55% 13%, hsl(206, 29%, 26%) 0px, transparent 50%),
+    radial-gradient(at 9% 62%, hsl(148, 26%, 27%) 0px, transparent 50%),
+    radial-gradient(at 99% 34%, hsl(135, 33%, 24%) 0px, transparent 50%),
+    radial-gradient(at 17% 100%, hsl(222, 18%, 11%) 0px, transparent 100%);
+    background-blend-mode: difference, normal;
+}
+.image-gallery img {
+    /*border: 15px solid rgba(255, 255, 255, 0.3);*/
+    /*border-radius: 5px;*/
+    box-shadow: rgba(0, 0, 0, 0.2) 0 0 50px;
+}

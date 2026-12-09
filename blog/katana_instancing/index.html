@@ -43,11 +43,11 @@
   <link rel="stylesheet" href="katana_instancing.css" />
   
   
-  <link href="/pagefind/pagefind-ui.css" rel="stylesheet">
-  <script src="/pagefind/pagefind-ui.js"></script>
+  <link href="/pagefind/pagefind-component-ui.css" rel="stylesheet">
+  <script src="/pagefind/pagefind-component-ui.js" type="module"></script>
 </head>
 <body>
-<header>
+<header data-pf-theme="dark">
   
     <div id="site-name">
       <img src="../../.static/icons/logo-lixm-outlines.svg" alt="my diamond-shape logo; quite minimalisitic." width="32px" height="32px">
@@ -86,20 +86,7 @@
         
       </ul>
     </nav>
-    <div id="search"></div>
-    <script>
-        window.addEventListener('DOMContentLoaded', (event) => {
-            new PagefindUI({
-            
-                element: "#search",
-            
-                showSubResults: true,
-            
-                showImages: false,
-            
-            });
-        });
-    </script>
+    <pagefind-searchbox show-sub-results=true></pagefind-searchbox>
   
 </header>
 <main>
@@ -113,8 +100,8 @@
             <hr>
           </div>
           <div class="metadata-tags">
-            <pre class="metadata-tag floating-up" title="a post keyword" style="animation-delay: 0.4s">katana</pre>
-            <pre class="metadata-tag floating-up" title="a post keyword" style="animation-delay: 0.4s">instancing</pre>
+            <pre class="metadata-tag floating-up" title="a post keyword" style="animation-delay: 0.6s">katana</pre>
+            <pre class="metadata-tag floating-up" title="a post keyword" style="animation-delay: 0.2s">instancing</pre>
             <pre class="metadata-tag floating-up" title="a post keyword" style="animation-delay: 0.8s">lua</pre>
             <pre class="metadata-tag floating-up" title="a post keyword" style="animation-delay: 0.4s">software</pre>
           </div>
@@ -421,10 +408,10 @@ so I have not much to explain here.</p>
 <p>We will then be able to use the logger methods to output messages to the
 console. <em>(This just wrap the <code class="inline">print()</code> function which in Katana, output the
 result in the console that should be opened alongside your Katana)</em></p>
-<div class="highlight"><pre><span></span><code><span class="nv">logger</span><span class="p">:</span><span class="nf">debug</span><span class="p">(</span><span class="s2">&quot;any object&quot;</span><span class="p">)</span>
-<span class="nv">logger</span><span class="p">:</span><span class="nf">info</span><span class="p">(</span><span class="s2">&quot;any object&quot;</span><span class="p">)</span>
-<span class="nv">logger</span><span class="p">:</span><span class="nf">warning</span><span class="p">(</span><span class="s2">&quot;any object&quot;</span><span class="p">)</span>
-<span class="nv">logger</span><span class="p">:</span><span class="nf">error</span><span class="p">(</span><span class="s2">&quot;any object&quot;</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><span class="nv">logger</span><span class="p">:</span><span class="nf">debug</span><span class="p">(</span><span class="s2">"any object"</span><span class="p">)</span>
+<span class="nv">logger</span><span class="p">:</span><span class="nf">info</span><span class="p">(</span><span class="s2">"any object"</span><span class="p">)</span>
+<span class="nv">logger</span><span class="p">:</span><span class="nf">warning</span><span class="p">(</span><span class="s2">"any object"</span><span class="p">)</span>
+<span class="nv">logger</span><span class="p">:</span><span class="nf">error</span><span class="p">(</span><span class="s2">"any object"</span><span class="p">)</span>
 </code></pre></div>
 <p>All these steps <strong>are not mandatory</strong> for this tutorial. They just help for
 faster debugging. <em>(And pertinent if you want to write lua code by yourself.)</em>
@@ -460,12 +447,12 @@ parameter</p>
 <span class="linenos" data-linenos=" 3 "></span><span class="cm">]]</span>
 <span class="linenos" data-linenos=" 4 "></span>
 <span class="linenos" data-linenos=" 5 "></span><span class="c1">-- Read op arguments</span>
-<span class="linenos" data-linenos=" 6 "></span><span class="kd">local</span><span class="w"> </span><span class="nv">instanceSourceLocation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Interface</span><span class="p">.</span><span class="nf">GetOpArg</span><span class="p">(</span><span class="s2">&quot;user.instanceSourceLocation&quot;</span><span class="p">):</span><span class="nf">getValue</span><span class="p">()</span>
-<span class="linenos" data-linenos=" 7 "></span><span class="kd">local</span><span class="w"> </span><span class="nv">pointCloudLocation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Interface</span><span class="p">.</span><span class="nf">GetOpArg</span><span class="p">(</span><span class="s2">&quot;user.pointCloudLocation&quot;</span><span class="p">):</span><span class="nf">getValue</span><span class="p">()</span>
+<span class="linenos" data-linenos=" 6 "></span><span class="kd">local</span><span class="w"> </span><span class="nv">instanceSourceLocation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Interface</span><span class="p">.</span><span class="nf">GetOpArg</span><span class="p">(</span><span class="s2">"user.instanceSourceLocation"</span><span class="p">):</span><span class="nf">getValue</span><span class="p">()</span>
+<span class="linenos" data-linenos=" 7 "></span><span class="kd">local</span><span class="w"> </span><span class="nv">pointCloudLocation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Interface</span><span class="p">.</span><span class="nf">GetOpArg</span><span class="p">(</span><span class="s2">"user.pointCloudLocation"</span><span class="p">):</span><span class="nf">getValue</span><span class="p">()</span>
 <span class="linenos" data-linenos=" 8 "></span>
 <span class="linenos" data-linenos=" 9 "></span><span class="kr">if</span><span class="w"> </span><span class="nv">Interface</span><span class="p">.</span><span class="nf">AtRoot</span><span class="p">()</span><span class="w"> </span><span class="kr">then</span>
 <span class="linenos" data-linenos="10 "></span><span class="w">  </span><span class="c1">-- Read the point cloud</span>
-<span class="linenos" data-linenos="11 "></span><span class="w">  </span><span class="kd">local</span><span class="w"> </span><span class="nv">points</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Interface</span><span class="p">.</span><span class="nf">GetAttr</span><span class="p">(</span><span class="s2">&quot;geometry.point.P&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">pointCloudLocation</span><span class="p">)</span>
+<span class="linenos" data-linenos="11 "></span><span class="w">  </span><span class="kd">local</span><span class="w"> </span><span class="nv">points</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Interface</span><span class="p">.</span><span class="nf">GetAttr</span><span class="p">(</span><span class="s2">"geometry.point.P"</span><span class="p">,</span><span class="w"> </span><span class="nv">pointCloudLocation</span><span class="p">)</span>
 <span class="linenos" data-linenos="12 "></span><span class="w">  </span><span class="c1">-- ignore the other samples so no motion blur !</span>
 <span class="linenos" data-linenos="13 "></span><span class="w">  </span><span class="nv">points</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">points</span><span class="p">:</span><span class="nf">getNearestSample</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
 <span class="linenos" data-linenos="14 "></span>
@@ -479,15 +466,15 @@ parameter</p>
 <span class="linenos" data-linenos="22 "></span>
 <span class="linenos" data-linenos="23 "></span><span class="w">      </span><span class="c1">-- Build op arguments for the child location</span>
 <span class="linenos" data-linenos="24 "></span><span class="w">      </span><span class="nv">gb</span><span class="p">:</span><span class="nf">update</span><span class="p">(</span><span class="nv">Interface</span><span class="p">.</span><span class="nf">GetOpArg</span><span class="p">())</span>
-<span class="linenos" data-linenos="25 "></span><span class="w">      </span><span class="nv">gb</span><span class="p">:</span><span class="nf">set</span><span class="p">(</span><span class="s2">&quot;childAttrs&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">Interface</span><span class="p">.</span><span class="nf">GetAttr</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">instanceSourceLocation</span><span class="p">))</span>
-<span class="linenos" data-linenos="26 "></span><span class="w">      </span><span class="nv">gb</span><span class="p">:</span><span class="nf">set</span><span class="p">(</span><span class="s2">&quot;childAttrs.type&quot;</span><span class="p">,</span><span class="w"> </span><span class="nf">StringAttribute</span><span class="p">(</span><span class="s2">&quot;instance&quot;</span><span class="p">))</span>
-<span class="linenos" data-linenos="27 "></span><span class="w">      </span><span class="nv">gb</span><span class="p">:</span><span class="nf">set</span><span class="p">(</span><span class="s2">&quot;childAttrs.geometry.instanceSource&quot;</span><span class="p">,</span><span class="w"> </span><span class="nf">StringAttribute</span><span class="p">(</span><span class="nv">instanceSourceLocation</span><span class="p">))</span>
-<span class="linenos" data-linenos="28 "></span><span class="w">      </span><span class="c1">-- note: we shouldn&#39;t use `xform.interactive` as originaly specified.</span>
-<span class="linenos" data-linenos="29 "></span><span class="w">      </span><span class="nv">gb</span><span class="p">:</span><span class="nf">set</span><span class="p">(</span><span class="s2">&quot;childAttrs.xform.group0.translate&quot;</span><span class="p">,</span><span class="w"> </span><span class="nf">DoubleAttribute</span><span class="p">({</span><span class="nv">x</span><span class="p">,</span><span class="w"> </span><span class="nv">y</span><span class="p">,</span><span class="w"> </span><span class="nv">z</span><span class="p">}))</span>
+<span class="linenos" data-linenos="25 "></span><span class="w">      </span><span class="nv">gb</span><span class="p">:</span><span class="nf">set</span><span class="p">(</span><span class="s2">"childAttrs"</span><span class="p">,</span><span class="w"> </span><span class="nv">Interface</span><span class="p">.</span><span class="nf">GetAttr</span><span class="p">(</span><span class="s2">""</span><span class="p">,</span><span class="w"> </span><span class="nv">instanceSourceLocation</span><span class="p">))</span>
+<span class="linenos" data-linenos="26 "></span><span class="w">      </span><span class="nv">gb</span><span class="p">:</span><span class="nf">set</span><span class="p">(</span><span class="s2">"childAttrs.type"</span><span class="p">,</span><span class="w"> </span><span class="nf">StringAttribute</span><span class="p">(</span><span class="s2">"instance"</span><span class="p">))</span>
+<span class="linenos" data-linenos="27 "></span><span class="w">      </span><span class="nv">gb</span><span class="p">:</span><span class="nf">set</span><span class="p">(</span><span class="s2">"childAttrs.geometry.instanceSource"</span><span class="p">,</span><span class="w"> </span><span class="nf">StringAttribute</span><span class="p">(</span><span class="nv">instanceSourceLocation</span><span class="p">))</span>
+<span class="linenos" data-linenos="28 "></span><span class="w">      </span><span class="c1">-- note: we shouldn't use `xform.interactive` as originaly specified.</span>
+<span class="linenos" data-linenos="29 "></span><span class="w">      </span><span class="nv">gb</span><span class="p">:</span><span class="nf">set</span><span class="p">(</span><span class="s2">"childAttrs.xform.group0.translate"</span><span class="p">,</span><span class="w"> </span><span class="nf">DoubleAttribute</span><span class="p">({</span><span class="nv">x</span><span class="p">,</span><span class="w"> </span><span class="nv">y</span><span class="p">,</span><span class="w"> </span><span class="nv">z</span><span class="p">}))</span>
 <span class="linenos" data-linenos="30 "></span>
 <span class="linenos" data-linenos="31 "></span><span class="w">      </span><span class="c1">-- Create the child</span>
 <span class="linenos" data-linenos="32 "></span><span class="w">      </span><span class="nv">Interface</span><span class="p">.</span><span class="nf">CreateChild</span><span class="p">(</span>
-<span class="linenos" data-linenos="33 "></span><span class="w">          </span><span class="nb">string.format</span><span class="p">(</span><span class="s2">&quot;child%04d&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">i</span><span class="p">),</span>
+<span class="linenos" data-linenos="33 "></span><span class="w">          </span><span class="nb">string.format</span><span class="p">(</span><span class="s2">"child%04d"</span><span class="p">,</span><span class="w"> </span><span class="nv">i</span><span class="p">),</span>
 <span class="linenos" data-linenos="34 "></span><span class="w">          </span><span class="nv">Interface</span><span class="p">.</span><span class="nf">GetOpType</span><span class="p">(),</span>
 <span class="linenos" data-linenos="35 "></span><span class="w">          </span><span class="nv">gb</span><span class="p">:</span><span class="nf">build</span><span class="p">()</span>
 <span class="linenos" data-linenos="36 "></span><span class="w">      </span><span class="p">)</span>
@@ -495,7 +482,7 @@ parameter</p>
 <span class="linenos" data-linenos="38 "></span>
 <span class="linenos" data-linenos="39 "></span><span class="kr">else</span>
 <span class="linenos" data-linenos="40 "></span>
-<span class="linenos" data-linenos="41 "></span><span class="w">  </span><span class="kd">local</span><span class="w"> </span><span class="nv">childAttrs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Interface</span><span class="p">.</span><span class="nf">GetOpArg</span><span class="p">(</span><span class="s2">&quot;childAttrs&quot;</span><span class="p">)</span>
+<span class="linenos" data-linenos="41 "></span><span class="w">  </span><span class="kd">local</span><span class="w"> </span><span class="nv">childAttrs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Interface</span><span class="p">.</span><span class="nf">GetOpArg</span><span class="p">(</span><span class="s2">"childAttrs"</span><span class="p">)</span>
 <span class="linenos" data-linenos="42 "></span><span class="w">  </span><span class="kr">for</span><span class="w"> </span><span class="nv">i</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nv">childAttrs</span><span class="p">:</span><span class="nf">getNumberOfChildren</span><span class="p">()</span><span class="o">-</span><span class="mi">1</span><span class="w"> </span><span class="kr">do</span>
 <span class="linenos" data-linenos="43 "></span><span class="w">      </span><span class="nv">Interface</span><span class="p">.</span><span class="nf">SetAttr</span><span class="p">(</span><span class="nv">childAttrs</span><span class="p">:</span><span class="nf">getChildName</span><span class="p">(</span><span class="nv">i</span><span class="p">),</span><span class="w"> </span><span class="nv">childAttrs</span><span class="p">:</span><span class="nf">getChildByIndex</span><span class="p">(</span><span class="nv">i</span><span class="p">))</span>
 <span class="linenos" data-linenos="44 "></span><span class="w">  </span><span class="kr">end</span>
@@ -533,7 +520,7 @@ correspond to the instance translations.</p>
 <p>You can notice that all the <code class="inline">geometry</code> attributes from the instance-source
 have also been copied. This is because the script copies all the root
 attributes of the instance-source :</p>
-<div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="25 "></span><span class="w">      </span><span class="nv">gb</span><span class="p">:</span><span class="nf">set</span><span class="p">(</span><span class="s2">&quot;childAttrs&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">Interface</span><span class="p">.</span><span class="nf">GetAttr</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">instanceSourceLocation</span><span class="p">))</span>
+<div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="25 "></span><span class="w">      </span><span class="nv">gb</span><span class="p">:</span><span class="nf">set</span><span class="p">(</span><span class="s2">"childAttrs"</span><span class="p">,</span><span class="w"> </span><span class="nv">Interface</span><span class="p">.</span><span class="nf">GetAttr</span><span class="p">(</span><span class="s2">""</span><span class="p">,</span><span class="w"> </span><span class="nv">instanceSourceLocation</span><span class="p">))</span>
 </code></pre></div>
 <p>This would allow having the bounds attribute on the instance, so we have at
 least some primitive representation in the viewer. But the <code class="inline">geometry</code>
@@ -596,11 +583,11 @@ Foundry's website. (better readability + bugs fixed)</p>
 <span class="linenos" data-linenos=" 3 "></span><span class="cm">]]</span>
 <span class="linenos" data-linenos=" 4 "></span>
 <span class="linenos" data-linenos=" 5 "></span><span class="c1">-- Read the op arguments</span>
-<span class="linenos" data-linenos=" 6 "></span><span class="kd">local</span><span class="w"> </span><span class="nv">instanceSourceLocations</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Interface</span><span class="p">.</span><span class="nf">GetOpArg</span><span class="p">(</span><span class="s2">&quot;user.instanceSourceLocations&quot;</span><span class="p">)</span>
-<span class="linenos" data-linenos=" 7 "></span><span class="kd">local</span><span class="w"> </span><span class="nv">pointCloudLocation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Interface</span><span class="p">.</span><span class="nf">GetOpArg</span><span class="p">(</span><span class="s2">&quot;user.pointCloudLocation&quot;</span><span class="p">):</span><span class="nf">getValue</span><span class="p">()</span>
+<span class="linenos" data-linenos=" 6 "></span><span class="kd">local</span><span class="w"> </span><span class="nv">instanceSourceLocations</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Interface</span><span class="p">.</span><span class="nf">GetOpArg</span><span class="p">(</span><span class="s2">"user.instanceSourceLocations"</span><span class="p">)</span>
+<span class="linenos" data-linenos=" 7 "></span><span class="kd">local</span><span class="w"> </span><span class="nv">pointCloudLocation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Interface</span><span class="p">.</span><span class="nf">GetOpArg</span><span class="p">(</span><span class="s2">"user.pointCloudLocation"</span><span class="p">):</span><span class="nf">getValue</span><span class="p">()</span>
 <span class="linenos" data-linenos=" 8 "></span>
-<span class="linenos" data-linenos=" 9 "></span><span class="c1">-- Read the point cloud&#39;s points</span>
-<span class="linenos" data-linenos="10 "></span><span class="kd">local</span><span class="w"> </span><span class="nv">pointAttr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Interface</span><span class="p">.</span><span class="nf">GetAttr</span><span class="p">(</span><span class="s2">&quot;geometry.point.P&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">pointCloudLocation</span><span class="p">)</span>
+<span class="linenos" data-linenos=" 9 "></span><span class="c1">-- Read the point cloud's points</span>
+<span class="linenos" data-linenos="10 "></span><span class="kd">local</span><span class="w"> </span><span class="nv">pointAttr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Interface</span><span class="p">.</span><span class="nf">GetAttr</span><span class="p">(</span><span class="s2">"geometry.point.P"</span><span class="p">,</span><span class="w"> </span><span class="nv">pointCloudLocation</span><span class="p">)</span>
 <span class="linenos" data-linenos="11 "></span><span class="kd">local</span><span class="w"> </span><span class="nv">points</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">pointAttr</span><span class="p">:</span><span class="nf">getNearestSample</span><span class="p">(</span><span class="nv">Interface</span><span class="p">.</span><span class="nf">GetCurrentTime</span><span class="p">())</span>
 <span class="linenos" data-linenos="12 "></span>
 <span class="linenos" data-linenos="13 "></span>
@@ -676,14 +663,14 @@ Foundry's website. (better readability + bugs fixed)</p>
 <span class="linenos" data-linenos="83 "></span>
 <span class="linenos" data-linenos="84 "></span><span class="cm">]]</span>
 <span class="linenos" data-linenos="85 "></span><span class="c1">-- Create a single location which will generate an array of instances</span>
-<span class="linenos" data-linenos="86 "></span><span class="c1">-- Set type for this location to &#39;instance array&#39;</span>
-<span class="linenos" data-linenos="87 "></span><span class="nv">Interface</span><span class="p">.</span><span class="nf">SetAttr</span><span class="p">(</span><span class="s1">&#39;type&#39;</span><span class="p">,</span><span class="w"> </span><span class="nf">StringAttribute</span><span class="p">(</span><span class="s1">&#39;instance array&#39;</span><span class="p">))</span>
+<span class="linenos" data-linenos="86 "></span><span class="c1">-- Set type for this location to 'instance array'</span>
+<span class="linenos" data-linenos="87 "></span><span class="nv">Interface</span><span class="p">.</span><span class="nf">SetAttr</span><span class="p">(</span><span class="s1">'type'</span><span class="p">,</span><span class="w"> </span><span class="nf">StringAttribute</span><span class="p">(</span><span class="s1">'instance array'</span><span class="p">))</span>
 <span class="linenos" data-linenos="88 "></span><span class="c1">-- This instance array location must point to the instance source locations</span>
-<span class="linenos" data-linenos="89 "></span><span class="c1">-- through the attribute &#39;geometry.instanceSource&#39;</span>
-<span class="linenos" data-linenos="90 "></span><span class="nv">Interface</span><span class="p">.</span><span class="nf">SetAttr</span><span class="p">(</span><span class="s1">&#39;geometry.instanceSource&#39;</span><span class="p">,</span><span class="w"> </span><span class="nv">instanceSourceLocations</span><span class="p">)</span>
+<span class="linenos" data-linenos="89 "></span><span class="c1">-- through the attribute 'geometry.instanceSource'</span>
+<span class="linenos" data-linenos="90 "></span><span class="nv">Interface</span><span class="p">.</span><span class="nf">SetAttr</span><span class="p">(</span><span class="s1">'geometry.instanceSource'</span><span class="p">,</span><span class="w"> </span><span class="nv">instanceSourceLocations</span><span class="p">)</span>
 <span class="linenos" data-linenos="91 "></span><span class="c1">-- Set index for instance array element</span>
-<span class="linenos" data-linenos="92 "></span><span class="nv">Interface</span><span class="p">.</span><span class="nf">SetAttr</span><span class="p">(</span><span class="s1">&#39;geometry.instanceIndex&#39;</span><span class="p">,</span><span class="w"> </span><span class="nf">IntAttribute</span><span class="p">(</span><span class="nv">indexArray</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span>
-<span class="linenos" data-linenos="93 "></span><span class="nv">Interface</span><span class="p">.</span><span class="nf">SetAttr</span><span class="p">(</span><span class="s1">&#39;geometry.instanceMatrix&#39;</span><span class="p">,</span><span class="w"> </span><span class="nf">DoubleAttribute</span><span class="p">(</span><span class="nv">matrixArrayMap</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="p">))</span>
+<span class="linenos" data-linenos="92 "></span><span class="nv">Interface</span><span class="p">.</span><span class="nf">SetAttr</span><span class="p">(</span><span class="s1">'geometry.instanceIndex'</span><span class="p">,</span><span class="w"> </span><span class="nf">IntAttribute</span><span class="p">(</span><span class="nv">indexArray</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span>
+<span class="linenos" data-linenos="93 "></span><span class="nv">Interface</span><span class="p">.</span><span class="nf">SetAttr</span><span class="p">(</span><span class="s1">'geometry.instanceMatrix'</span><span class="p">,</span><span class="w"> </span><span class="nf">DoubleAttribute</span><span class="p">(</span><span class="nv">matrixArrayMap</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="p">))</span>
 </code></pre></div>
 <p>You still need to create 2 <code class="inline">user</code> parameters on the OpScript node, but
 this time <code class="inline">user.instancesSourceLocations</code> must be a string array of scene
@@ -735,7 +722,7 @@ solution in the <a href="#katana-uber-instancing">Katana Uber Instancing</a> sec
 used attributes for locations like <code class="inline">xform</code>. This transformation attributes
 are described in the docs : <a href="https://learn.foundry.com/katana/4.5/dev-guide/AttributeConventions/Transformations.html">dev-guide/AttributeConventions/Transformations</a>. 
 So pretty easy to implement, in pseudocode :</p>
-<div class="highlight"><pre><span></span><code><span class="linenos" data-linenos=" 1 "></span><span class="c1">-- this is &quot;pseudo-code&quot;, not usable as it is.</span>
+<div class="highlight"><pre><span></span><code><span class="linenos" data-linenos=" 1 "></span><span class="c1">-- this is "pseudo-code", not usable as it is.</span>
 <span class="linenos" data-linenos=" 2 "></span><span class="kd">local</span><span class="w"> </span><span class="nv">points</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">...</span>
 <span class="linenos" data-linenos=" 3 "></span>
 <span class="linenos" data-linenos=" 4 "></span><span class="kd">local</span><span class="w"> </span><span class="nv">translate_attr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">...</span>
@@ -764,11 +751,11 @@ So pretty easy to implement, in pseudocode :</p>
 <span class="linenos" data-linenos="27 "></span><span class="w">  </span><span class="c1">--[...]</span>
 <span class="linenos" data-linenos="28 "></span>
 <span class="linenos" data-linenos="29 "></span><span class="w">  </span><span class="c1">--[...]</span>
-<span class="linenos" data-linenos="30 "></span><span class="w">  </span><span class="nv">instance</span><span class="p">:</span><span class="nf">set</span><span class="p">(</span><span class="s2">&quot;childAttrs.xform.group0.translate&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">out_translate</span><span class="p">)</span>
-<span class="linenos" data-linenos="31 "></span><span class="w">  </span><span class="nv">instance</span><span class="p">:</span><span class="nf">set</span><span class="p">(</span><span class="s2">&quot;childAttrs.xform.group0.rotateZ&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">out_rotateX</span><span class="p">)</span>
-<span class="linenos" data-linenos="32 "></span><span class="w">  </span><span class="nv">instance</span><span class="p">:</span><span class="nf">set</span><span class="p">(</span><span class="s2">&quot;childAttrs.xform.group0.rotateY&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">out_rotateY</span><span class="p">)</span>
-<span class="linenos" data-linenos="33 "></span><span class="w">  </span><span class="nv">instance</span><span class="p">:</span><span class="nf">set</span><span class="p">(</span><span class="s2">&quot;childAttrs.xform.group0.rotateX&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">out_rotateZ</span><span class="p">)</span>
-<span class="linenos" data-linenos="34 "></span><span class="w">  </span><span class="nv">instance</span><span class="p">:</span><span class="nf">set</span><span class="p">(</span><span class="s2">&quot;childAttrs.xform.group0.scale&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">out_scale</span><span class="p">)</span>
+<span class="linenos" data-linenos="30 "></span><span class="w">  </span><span class="nv">instance</span><span class="p">:</span><span class="nf">set</span><span class="p">(</span><span class="s2">"childAttrs.xform.group0.translate"</span><span class="p">,</span><span class="w"> </span><span class="nv">out_translate</span><span class="p">)</span>
+<span class="linenos" data-linenos="31 "></span><span class="w">  </span><span class="nv">instance</span><span class="p">:</span><span class="nf">set</span><span class="p">(</span><span class="s2">"childAttrs.xform.group0.rotateZ"</span><span class="p">,</span><span class="w"> </span><span class="nv">out_rotateX</span><span class="p">)</span>
+<span class="linenos" data-linenos="32 "></span><span class="w">  </span><span class="nv">instance</span><span class="p">:</span><span class="nf">set</span><span class="p">(</span><span class="s2">"childAttrs.xform.group0.rotateY"</span><span class="p">,</span><span class="w"> </span><span class="nv">out_rotateY</span><span class="p">)</span>
+<span class="linenos" data-linenos="33 "></span><span class="w">  </span><span class="nv">instance</span><span class="p">:</span><span class="nf">set</span><span class="p">(</span><span class="s2">"childAttrs.xform.group0.rotateX"</span><span class="p">,</span><span class="w"> </span><span class="nv">out_rotateZ</span><span class="p">)</span>
+<span class="linenos" data-linenos="34 "></span><span class="w">  </span><span class="nv">instance</span><span class="p">:</span><span class="nf">set</span><span class="p">(</span><span class="s2">"childAttrs.xform.group0.scale"</span><span class="p">,</span><span class="w"> </span><span class="nv">out_scale</span><span class="p">)</span>
 <span class="linenos" data-linenos="35 "></span>
 <span class="linenos" data-linenos="36 "></span><span class="w">  </span><span class="nv">Interface</span><span class="p">.</span><span class="nf">CreateChild</span><span class="p">(</span>
 <span class="linenos" data-linenos="37 "></span><span class="w">    </span><span class="nv">instance_name</span><span class="p">,</span>
@@ -803,7 +790,7 @@ should use <code class="inline">xform.groupN</code> convention instead.</p>
 </div>
 <p>If you are now wondering who to determine which instanceSource to use, the
 logic is pretty simple :</p>
-<div class="highlight"><pre><span></span><code><span class="linenos" data-linenos=" 1 "></span><span class="c1">-- this is &quot;pseudo-code&quot;, not usable as it is.</span>
+<div class="highlight"><pre><span></span><code><span class="linenos" data-linenos=" 1 "></span><span class="c1">-- this is "pseudo-code", not usable as it is.</span>
 <span class="linenos" data-linenos=" 2 "></span>
 <span class="linenos" data-linenos=" 3 "></span><span class="kd">local</span><span class="w"> </span><span class="nv">user_instance_sources</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">...</span>
 <span class="linenos" data-linenos=" 4 "></span>
@@ -827,7 +814,7 @@ logic is pretty simple :</p>
 <span class="linenos" data-linenos="22 "></span><span class="w">  </span><span class="nv">out_instance_source</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">user_instance_sources</span><span class="p">[</span><span class="nv">current_instance_index</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span>
 <span class="linenos" data-linenos="23 "></span>
 <span class="linenos" data-linenos="24 "></span><span class="w">  </span><span class="nv">instance</span><span class="p">:</span><span class="nf">set</span><span class="p">(</span>
-<span class="linenos" data-linenos="25 "></span><span class="w">      </span><span class="s2">&quot;childAttrs.geometry.instanceSource&quot;</span><span class="p">,</span>
+<span class="linenos" data-linenos="25 "></span><span class="w">      </span><span class="s2">"childAttrs.geometry.instanceSource"</span><span class="p">,</span>
 <span class="linenos" data-linenos="26 "></span><span class="w">      </span><span class="nf">StringAttribute</span><span class="p">(</span><span class="nv">out_instance_source</span><span class="p">)</span>
 <span class="linenos" data-linenos="27 "></span><span class="w">  </span><span class="p">)</span>
 <span class="linenos" data-linenos="28 "></span><span class="w">  </span><span class="c1">--[...]</span>
@@ -844,7 +831,7 @@ logic is pretty simple :</p>
 <p>And you could then do the same for arbitrary attributes like <code class="inline">colorRandom</code>.
 The only difference could be the target destination on the instance. You
 must check your render-engine documentation for that, but usually, it's :</p>
-<div class="highlight"><pre><span></span><code><span class="linenos" data-linenos=" 1 "></span><span class="c1">-- this is &quot;pseudo-code&quot;, not usable as it is.</span>
+<div class="highlight"><pre><span></span><code><span class="linenos" data-linenos=" 1 "></span><span class="c1">-- this is "pseudo-code", not usable as it is.</span>
 <span class="linenos" data-linenos=" 2 "></span>
 <span class="linenos" data-linenos=" 3 "></span><span class="kd">local</span><span class="w"> </span><span class="nv">random_color_attr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">...</span>
 <span class="linenos" data-linenos=" 4 "></span>
@@ -863,19 +850,19 @@ must check your render-engine documentation for that, but usually, it's :</p>
 <span class="linenos" data-linenos="17 "></span><span class="w">  </span><span class="nv">cg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">random_color_attr</span><span class="p">[</span><span class="mi">3</span><span class="o">*</span><span class="nv">i</span><span class="o">+</span><span class="mi">2</span><span class="p">]</span>
 <span class="linenos" data-linenos="18 "></span><span class="w">  </span><span class="nv">cb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">random_color_attr</span><span class="p">[</span><span class="mi">3</span><span class="o">*</span><span class="nv">i</span><span class="o">+</span><span class="mi">3</span><span class="p">]</span>
 <span class="linenos" data-linenos="19 "></span>
-<span class="linenos" data-linenos="20 "></span><span class="w">  </span><span class="c1">-- not gonna lie I don&#39;t really know what the scope does</span>
+<span class="linenos" data-linenos="20 "></span><span class="w">  </span><span class="c1">-- not gonna lie I don't really know what the scope does</span>
 <span class="linenos" data-linenos="21 "></span><span class="w">  </span><span class="nv">instance</span><span class="p">:</span><span class="nf">set</span><span class="p">(</span>
-<span class="linenos" data-linenos="22 "></span><span class="w">      </span><span class="s2">&quot;childAttrs.geometry.arbitrary.randomColor.scope&quot;</span><span class="p">,</span>
-<span class="linenos" data-linenos="23 "></span><span class="w">      </span><span class="nf">StringAttribute</span><span class="p">(</span><span class="s2">&quot;primitive&quot;</span><span class="p">)</span>
+<span class="linenos" data-linenos="22 "></span><span class="w">      </span><span class="s2">"childAttrs.geometry.arbitrary.randomColor.scope"</span><span class="p">,</span>
+<span class="linenos" data-linenos="23 "></span><span class="w">      </span><span class="nf">StringAttribute</span><span class="p">(</span><span class="s2">"primitive"</span><span class="p">)</span>
 <span class="linenos" data-linenos="24 "></span><span class="w">  </span><span class="p">)</span>
 <span class="linenos" data-linenos="25 "></span><span class="w">  </span><span class="c1">-- inputType is important ! Depends on what node you use in the shading</span>
 <span class="linenos" data-linenos="26 "></span><span class="w">  </span><span class="c1">-- network to get back the data. In Arnold this would be an `user_data_rgb`</span>
 <span class="linenos" data-linenos="27 "></span><span class="w">  </span><span class="nv">instance</span><span class="p">:</span><span class="nf">set</span><span class="p">(</span>
-<span class="linenos" data-linenos="28 "></span><span class="w">      </span><span class="s2">&quot;childAttrs.geometry.arbitrary.randomColor.inputType&quot;</span><span class="p">,</span>
-<span class="linenos" data-linenos="29 "></span><span class="w">      </span><span class="nf">StringAttribute</span><span class="p">(</span><span class="s2">&quot;color3&quot;</span><span class="p">)</span>
+<span class="linenos" data-linenos="28 "></span><span class="w">      </span><span class="s2">"childAttrs.geometry.arbitrary.randomColor.inputType"</span><span class="p">,</span>
+<span class="linenos" data-linenos="29 "></span><span class="w">      </span><span class="nf">StringAttribute</span><span class="p">(</span><span class="s2">"color3"</span><span class="p">)</span>
 <span class="linenos" data-linenos="30 "></span><span class="w">  </span><span class="p">)</span>
 <span class="linenos" data-linenos="31 "></span><span class="w">  </span><span class="nv">instance</span><span class="p">:</span><span class="nf">set</span><span class="p">(</span>
-<span class="linenos" data-linenos="32 "></span><span class="w">      </span><span class="s2">&quot;childAttrs.geometry.arbitrary.randomColor.value&quot;</span><span class="p">,</span>
+<span class="linenos" data-linenos="32 "></span><span class="w">      </span><span class="s2">"childAttrs.geometry.arbitrary.randomColor.value"</span><span class="p">,</span>
 <span class="linenos" data-linenos="33 "></span><span class="w">       </span><span class="nf">FloatAttribute</span><span class="p">({</span><span class="nv">cr</span><span class="p">,</span><span class="w"> </span><span class="nv">cg</span><span class="p">,</span><span class="w"> </span><span class="nv">cb</span><span class="p">},</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span>
 <span class="linenos" data-linenos="34 "></span><span class="w">  </span><span class="p">)</span>
 <span class="linenos" data-linenos="35 "></span>
@@ -910,19 +897,19 @@ mistakes so use it at your own risk. Again I recommend instead having a look at
 from the point-cloud to the instance (if they are properly formatted).
 Make sure to <a href="https://learn.foundry.com/katana/4.5/dev-guide/AttributeConventions/Instancing.html">check the documentation</a>
 about what kind of attribute is expected. Pseudocode is looking like this :</p>
-<div class="highlight"><pre><span></span><code><span class="linenos" data-linenos=" 1 "></span><span class="c1">-- this is &quot;pseudo-code&quot;, not usable as it is (actually for this one it is).</span>
+<div class="highlight"><pre><span></span><code><span class="linenos" data-linenos=" 1 "></span><span class="c1">-- this is "pseudo-code", not usable as it is (actually for this one it is).</span>
 <span class="linenos" data-linenos=" 2 "></span>
 <span class="linenos" data-linenos=" 3 "></span>
-<span class="linenos" data-linenos=" 4 "></span><span class="kd">local</span><span class="w"> </span><span class="nv">pointCloudLocation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Interface</span><span class="p">.</span><span class="nf">GetOpArg</span><span class="p">(</span><span class="s2">&quot;user.pointCloudLocation&quot;</span><span class="p">):</span><span class="nf">getValue</span><span class="p">()</span>
+<span class="linenos" data-linenos=" 4 "></span><span class="kd">local</span><span class="w"> </span><span class="nv">pointCloudLocation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Interface</span><span class="p">.</span><span class="nf">GetOpArg</span><span class="p">(</span><span class="s2">"user.pointCloudLocation"</span><span class="p">):</span><span class="nf">getValue</span><span class="p">()</span>
 <span class="linenos" data-linenos=" 5 "></span>
 <span class="linenos" data-linenos=" 6 "></span><span class="kd">local</span><span class="w"> </span><span class="nv">p_attr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Interface</span><span class="p">.</span><span class="nf">GetAttr</span><span class="p">(</span>
-<span class="linenos" data-linenos=" 7 "></span><span class="w">    </span><span class="s2">&quot;geometry.point.P&quot;</span><span class="p">,</span>
+<span class="linenos" data-linenos=" 7 "></span><span class="w">    </span><span class="s2">"geometry.point.P"</span><span class="p">,</span>
 <span class="linenos" data-linenos=" 8 "></span><span class="w">    </span><span class="nv">pointCloudLocation</span>
 <span class="linenos" data-linenos=" 9 "></span><span class="p">)</span><span class="w">  </span><span class="c1">-- this already return a FloatAttribute instance.</span>
 <span class="linenos" data-linenos="10 "></span>
 <span class="linenos" data-linenos="11 "></span>
-<span class="linenos" data-linenos="12 "></span><span class="nv">Interface</span><span class="p">.</span><span class="nf">SetAttr</span><span class="p">(</span><span class="s1">&#39;type&#39;</span><span class="p">,</span><span class="w"> </span><span class="nf">StringAttribute</span><span class="p">(</span><span class="s1">&#39;instance array&#39;</span><span class="p">))</span>
-<span class="linenos" data-linenos="13 "></span><span class="nv">Interface</span><span class="p">.</span><span class="nf">SetAttr</span><span class="p">(</span><span class="s1">&#39;geometry.instanceTranslate&#39;</span><span class="p">,</span><span class="w"> </span><span class="nv">p_attr</span><span class="p">)</span>
+<span class="linenos" data-linenos="12 "></span><span class="nv">Interface</span><span class="p">.</span><span class="nf">SetAttr</span><span class="p">(</span><span class="s1">'type'</span><span class="p">,</span><span class="w"> </span><span class="nf">StringAttribute</span><span class="p">(</span><span class="s1">'instance array'</span><span class="p">))</span>
+<span class="linenos" data-linenos="13 "></span><span class="nv">Interface</span><span class="p">.</span><span class="nf">SetAttr</span><span class="p">(</span><span class="s1">'geometry.instanceTranslate'</span><span class="p">,</span><span class="w"> </span><span class="nv">p_attr</span><span class="p">)</span>
 </code></pre></div>
 <p>Yup, it is that easy if you only need translations.</p>
 <p>To add rotations, you will need to split the incoming point-cloud attribute
@@ -992,7 +979,7 @@ working. So here is a code snippet showcasing the 2 different options to
 manipulate values per time-sample :</p>
 <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos=" 1 "></span><span class="c1">-- pseudo code to showcase code logic, not usable as it is</span>
 <span class="linenos" data-linenos=" 2 "></span>
-<span class="linenos" data-linenos=" 3 "></span><span class="kd">local</span><span class="w"> </span><span class="nv">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Interface</span><span class="p">.</span><span class="nf">GetAttr</span><span class="p">(</span><span class="s2">&quot;geometry.point.P&quot;</span><span class="p">)</span>
+<span class="linenos" data-linenos=" 3 "></span><span class="kd">local</span><span class="w"> </span><span class="nv">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Interface</span><span class="p">.</span><span class="nf">GetAttr</span><span class="p">(</span><span class="s2">"geometry.point.P"</span><span class="p">)</span>
 <span class="linenos" data-linenos=" 4 "></span>
 <span class="linenos" data-linenos=" 5 "></span><span class="kd">local</span><span class="w"> </span><span class="nv">samples</span><span class="w"> </span><span class="kd">local</span><span class="w"> </span><span class="nv">sample</span>
 <span class="linenos" data-linenos=" 6 "></span><span class="kd">local</span><span class="w"> </span><span class="nv">values</span>
@@ -1290,7 +1277,7 @@ on the PYCO discord (link in the page's footer) or just e-mail me.</p>
     </a>
     
     <p>Static website <a href="../../.doc/"><i>hand-crafted</i></a> using 🐍 Python !
-      Last built on <i>2026-12-08T00:41</i> from commit <i><a href="https://github.com/MrLixm/MrLixm.github.io/commit/8611dc8" target="_blank">8611dc8</a></i></p>
+      Last built on <i>2026-12-09T12:46</i> from commit <i><a href="https://github.com/MrLixm/MrLixm.github.io/commit/f9b6bc1" target="_blank">f9b6bc1</a></i></p>
     <p>By using this website you agree black/trans/everyone's lives matter 🏳️‍🌈. Otherwise, fuck off.</p>
   
 </footer>

@@ -43,11 +43,11 @@
   <link rel="stylesheet" href="substance-painter-color-management.css" />
   
   
-  <link href="/pagefind/pagefind-ui.css" rel="stylesheet">
-  <script src="/pagefind/pagefind-ui.js"></script>
+  <link href="/pagefind/pagefind-component-ui.css" rel="stylesheet">
+  <script src="/pagefind/pagefind-component-ui.js" type="module"></script>
 </head>
 <body>
-<header>
+<header data-pf-theme="dark">
   
     <div id="site-name">
       <img src="../../.static/icons/logo-lixm-outlines.svg" alt="my diamond-shape logo; quite minimalisitic." width="32px" height="32px">
@@ -86,20 +86,7 @@
         
       </ul>
     </nav>
-    <div id="search"></div>
-    <script>
-        window.addEventListener('DOMContentLoaded', (event) => {
-            new PagefindUI({
-            
-                element: "#search",
-            
-                showSubResults: true,
-            
-                showImages: false,
-            
-            });
-        });
-    </script>
+    <pagefind-searchbox show-sub-results=true></pagefind-searchbox>
   
 </header>
 <main>
@@ -115,9 +102,9 @@
           </div>
           <div class="metadata-tags">
             <pre class="metadata-tag floating-up" title="a post keyword" style="animation-delay: 0.6s">substance-painter</pre>
-            <pre class="metadata-tag floating-up" title="a post keyword" style="animation-delay: 0.7s">color-science</pre>
-            <pre class="metadata-tag floating-up" title="a post keyword" style="animation-delay: 0.3s">OCIO</pre>
-            <pre class="metadata-tag floating-up" title="a post keyword" style="animation-delay: 0.2s">ACES</pre>
+            <pre class="metadata-tag floating-up" title="a post keyword" style="animation-delay: 0.8s">color-science</pre>
+            <pre class="metadata-tag floating-up" title="a post keyword" style="animation-delay: 0.8s">OCIO</pre>
+            <pre class="metadata-tag floating-up" title="a post keyword" style="animation-delay: 0.4s">ACES</pre>
           </div>
         </section>
         <span id="article-header-decoration"></span>
@@ -618,9 +605,9 @@ This is the cleanest way to do it but means you can't use the Windows shortcut
 to start your software:</p>
 <p>We use a <code class="inline">.bat</code> to configure and launch the software. Here is a basic <code class="inline">.bat</code>
 that will set the OCIO variable and then launch sp.</p>
-<div class="highlight"><pre><span></span><code><span class="k">set</span> <span class="s2">&quot;OCIO=C:\aces_1.1\config.ocio&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="k">set</span> <span class="s2">"OCIO=C:\aces_1.1\config.ocio"</span>
 
-<span class="k">start</span> <span class="s2">&quot;&quot;</span> <span class="s2">&quot;C:\Program Files\Allegorithmic\Adobe Substance 3D Painter\Adobe Substance 3D Painter.exe&quot;</span>
+<span class="k">start</span> <span class="s2">""</span> <span class="s2">"C:\Program Files\Allegorithmic\Adobe Substance 3D Painter\Adobe Substance 3D Painter.exe"</span>
 </code></pre></div>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
@@ -1355,7 +1342,7 @@ nor a profesional developer.</em></p>
 </li>
 <li>
 <p>When use the following OCIO v2 colorspace name token, an error is logged:
-  <div class="highlight"><pre><span></span><code>[ColorManagement] Error while creating OpenColorIO colorspace transform: Color space &#39;&lt;USE_DISPLAY_NAME&gt;&#39; could not be found
+  <div class="highlight"><pre><span></span><code>[ColorManagement] Error while creating OpenColorIO colorspace transform: Color space '&lt;USE_DISPLAY_NAME&gt;' could not be found
 </code></pre></div>
   But displays still manage to work without issues.
   EDIT: This actually affect the color-picker who doesn't seems to supports
@@ -1460,7 +1447,7 @@ behind modern feature-film visual-effects and animation.</p>
     </a>
     
     <p>Static website <a href="../../.doc/"><i>hand-crafted</i></a> using 🐍 Python !
-      Last built on <i>2026-12-08T00:41</i> from commit <i><a href="https://github.com/MrLixm/MrLixm.github.io/commit/8611dc8" target="_blank">8611dc8</a></i></p>
+      Last built on <i>2026-12-09T12:46</i> from commit <i><a href="https://github.com/MrLixm/MrLixm.github.io/commit/f9b6bc1" target="_blank">f9b6bc1</a></i></p>
     <p>By using this website you agree black/trans/everyone's lives matter 🏳️‍🌈. Otherwise, fuck off.</p>
   
 </footer>

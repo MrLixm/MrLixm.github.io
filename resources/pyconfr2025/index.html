@@ -41,11 +41,11 @@
   <link rel="stylesheet" href="../../.static/fonts/Tiny5/Tiny5.css" />
   
   
-  <link href="/pagefind/pagefind-ui.css" rel="stylesheet">
-  <script src="/pagefind/pagefind-ui.js"></script>
+  <link href="/pagefind/pagefind-component-ui.css" rel="stylesheet">
+  <script src="/pagefind/pagefind-component-ui.js" type="module"></script>
 </head>
 <body>
-<header>
+<header data-pf-theme="dark">
   
     <div id="site-name">
       <img src="../../.static/icons/logo-lixm-outlines.svg" alt="my diamond-shape logo; quite minimalisitic." width="32px" height="32px">
@@ -84,20 +84,7 @@
         
       </ul>
     </nav>
-    <div id="search"></div>
-    <script>
-        window.addEventListener('DOMContentLoaded', (event) => {
-            new PagefindUI({
-            
-                element: "#search",
-            
-                showSubResults: true,
-            
-                showImages: false,
-            
-            });
-        });
-    </script>
+    <pagefind-searchbox show-sub-results=true></pagefind-searchbox>
   
 </header>
 <main>
@@ -105,9 +92,9 @@
     <section id="article-header">
         <p id="post-category" title="the post category">learning</p>
       <div class="metadata-tags">
-          <pre class="metadata-tag" title="a post keyword" style="animation-delay: 0.8s">programming</pre>
-          <pre class="metadata-tag" title="a post keyword" style="animation-delay: 0.2s">python</pre>
-          <pre class="metadata-tag" title="a post keyword" style="animation-delay: 0.5s">web-dev</pre>
+          <pre class="metadata-tag" title="a post keyword" style="animation-delay: 0.9s">programming</pre>
+          <pre class="metadata-tag" title="a post keyword" style="animation-delay: 0.6s">python</pre>
+          <pre class="metadata-tag" title="a post keyword" style="animation-delay: 0.1s">web-dev</pre>
       </div>
       <h1>PyConFR 2025</h1>
         <p id="post-description" title="the post description">Ma participation à la Python Convention FR 2025 (in french).</p>
@@ -161,15 +148,15 @@ Mozilla qui est aussi traduite en francais !</p>
 <h2 id="jinja"><a href="#jinja">Jinja</a></h2>
 <p><a href="https://jinja.palletsprojects.com/en/stable/">https://jinja.palletsprojects.com/en/stable/</a></p>
 <p>Example de template html jinja:</p>
-<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">html</span> <span class="na">lang</span><span class="o">=</span><span class="s">&quot;en&quot;</span><span class="p">&gt;</span>
+<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">html</span> <span class="na">lang</span><span class="o">=</span><span class="s">"en"</span><span class="p">&gt;</span>
 <span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
     <span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>PyCon Demo<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
 <span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
 <span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
     <span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>{{ PAGE_TITLE|escape }}<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
-    <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>voici une liste d&#39;images:<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>voici une liste d'images:<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
     {% for img_path in IMGS %}
-        <span class="p">&lt;</span><span class="nt">img</span> <span class="na">src</span><span class="o">=</span><span class="s">&quot;{{ img_path }}&quot;</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">img</span> <span class="na">src</span><span class="o">=</span><span class="s">"{{ img_path }}"</span><span class="p">&gt;</span>
     {% endfor %}
 <span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
 <span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
@@ -179,10 +166,10 @@ Mozilla qui est aussi traduite en francais !</p>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
-<span class="n">templates_root</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">&quot;...&quot;</span><span class="p">)</span>
+<span class="n">templates_root</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"..."</span><span class="p">)</span>
 
-<span class="n">imgs_root</span> <span class="o">=</span> <span class="n">templates_root</span> <span class="o">/</span> <span class="s2">&quot;imgs&quot;</span>
-<span class="n">imgs</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">imgs_root</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">&quot;*.jpg&quot;</span><span class="p">))</span>
+<span class="n">imgs_root</span> <span class="o">=</span> <span class="n">templates_root</span> <span class="o">/</span> <span class="s2">"imgs"</span>
+<span class="n">imgs</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">imgs_root</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"*.jpg"</span><span class="p">))</span>
 <span class="c1"># les urls HTML ne supported pas les path absolus, nous devons convertir en relatif</span>
 <span class="n">imgs</span> <span class="o">=</span> <span class="p">[</span><span class="n">img</span><span class="o">.</span><span class="n">relative_to</span><span class="p">(</span><span class="n">templates_root</span><span class="p">)</span> <span class="k">for</span> <span class="n">img</span> <span class="ow">in</span> <span class="n">imgs</span><span class="p">]</span>
 
@@ -191,19 +178,19 @@ Mozilla qui est aussi traduite en francais !</p>
     <span class="n">loader</span><span class="o">=</span><span class="n">jinja2</span><span class="o">.</span><span class="n">FileSystemLoader</span><span class="p">(</span><span class="n">templates_root</span><span class="p">),</span>
 <span class="p">)</span>
 
-<span class="n">template</span> <span class="o">=</span> <span class="n">jinja_env</span><span class="o">.</span><span class="n">get_template</span><span class="p">(</span><span class="s2">&quot;template_name...&quot;</span><span class="p">)</span>
+<span class="n">template</span> <span class="o">=</span> <span class="n">jinja_env</span><span class="o">.</span><span class="n">get_template</span><span class="p">(</span><span class="s2">"template_name..."</span><span class="p">)</span>
 
 <span class="n">attributes</span> <span class="o">=</span> <span class="p">{</span>
     <span class="c1"># mapping de variables globale propagees dans le template</span>
     <span class="c1"># mettez ce que vous voulez</span>
-    <span class="s2">&quot;PAGE_TITLE&quot;</span><span class="p">:</span> <span class="s2">&quot;PyCon démo&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;IMGS&quot;</span><span class="p">:</span> <span class="n">imgs</span><span class="p">,</span>
+    <span class="s2">"PAGE_TITLE"</span><span class="p">:</span> <span class="s2">"PyCon démo"</span><span class="p">,</span>
+    <span class="s2">"IMGS"</span><span class="p">:</span> <span class="n">imgs</span><span class="p">,</span>
 <span class="p">}</span>
 
-<span class="c1"># &#39;content&#39; est une str qu&#39;il faut ensuite sauvegarder sur disque</span>
+<span class="c1"># 'content' est une str qu'il faut ensuite sauvegarder sur disque</span>
 <span class="n">content</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">template</span><span class="o">.</span><span class="n">render</span><span class="p">(</span><span class="o">**</span><span class="n">attributes</span><span class="p">)</span>
 
-<span class="c1"># reste la logique de comment ecrire l&#39;html et lancer le serveur ...</span>
+<span class="c1"># reste la logique de comment ecrire l'html et lancer le serveur ...</span>
 </code></pre></div>
 <h2 id="markdown-vers-html"><a href="#markdown-vers-html">Markdown vers HTML</a></h2>
 <p><em>Partie qu'on a pas eu le temps de voir</em></p>
@@ -214,29 +201,29 @@ Mozilla qui est aussi traduite en francais !</p>
 <span class="c1"># voir la doc pour les settings dispo</span>
 <span class="n">settings</span> <span class="o">=</span> <span class="p">{}</span>
 
-<span class="n">markdown_file_path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">&quot;...&quot;</span><span class="p">)</span>
-<span class="n">markdown_content</span> <span class="o">=</span> <span class="n">markdown_file_path</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)</span>
+<span class="n">markdown_file_path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"..."</span><span class="p">)</span>
+<span class="n">markdown_content</span> <span class="o">=</span> <span class="n">markdown_file_path</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">)</span>
 
 <span class="n">html</span> <span class="o">=</span> <span class="n">markdown</span><span class="o">.</span><span class="n">markdown</span><span class="p">(</span>
     <span class="n">markdown_content</span><span class="p">,</span>
     <span class="c1"># regardez dans la doc quel extensions sont necessaire pour vous,</span>
-    <span class="c1"># les extensions permettent de rajouter de nouvelle facon d&#39;ecrire</span>
+    <span class="c1"># les extensions permettent de rajouter de nouvelle facon d'ecrire</span>
     <span class="c1"># du markdown et sont vraiment pratiques.</span>
     <span class="n">extensions</span><span class="o">=</span><span class="p">[</span>
         <span class="c1"># builtins.extra</span>
-        <span class="s2">&quot;abbr&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;attr_list&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;def_list&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;fenced_code&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;footnotes&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;md_in_html&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;tables&quot;</span><span class="p">,</span>
+        <span class="s2">"abbr"</span><span class="p">,</span>
+        <span class="s2">"attr_list"</span><span class="p">,</span>
+        <span class="s2">"def_list"</span><span class="p">,</span>
+        <span class="s2">"fenced_code"</span><span class="p">,</span>
+        <span class="s2">"footnotes"</span><span class="p">,</span>
+        <span class="s2">"md_in_html"</span><span class="p">,</span>
+        <span class="s2">"tables"</span><span class="p">,</span>
         <span class="c1"># builtins</span>
-        <span class="s2">&quot;admonition&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;toc&quot;</span><span class="p">,</span>
+        <span class="s2">"admonition"</span><span class="p">,</span>
+        <span class="s2">"toc"</span><span class="p">,</span>
         <span class="p">],</span>
     <span class="n">extension_configs</span><span class="o">=</span><span class="n">settings</span><span class="p">,</span>
-    <span class="n">output_format</span><span class="o">=</span><span class="s2">&quot;xhtml&quot;</span><span class="p">,</span>
+    <span class="n">output_format</span><span class="o">=</span><span class="s2">"xhtml"</span><span class="p">,</span>
     <span class="n">tab_length</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
 <span class="p">)</span>
 </code></pre></div>
@@ -288,7 +275,7 @@ beaucoup moins technique.</p>
     </a>
     
     <p>Static website <a href="../../.doc/"><i>hand-crafted</i></a> using 🐍 Python !
-      Last built on <i>2026-12-08T00:41</i> from commit <i><a href="https://github.com/MrLixm/MrLixm.github.io/commit/8611dc8" target="_blank">8611dc8</a></i></p>
+      Last built on <i>2026-12-09T12:46</i> from commit <i><a href="https://github.com/MrLixm/MrLixm.github.io/commit/f9b6bc1" target="_blank">f9b6bc1</a></i></p>
     <p>By using this website you agree black/trans/everyone's lives matter 🏳️‍🌈. Otherwise, fuck off.</p>
   
 </footer>

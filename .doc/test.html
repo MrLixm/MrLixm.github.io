@@ -35,11 +35,11 @@
   <link rel="stylesheet" href="doc.css" />
   
   
-  <link href="/pagefind/pagefind-ui.css" rel="stylesheet">
-  <script src="/pagefind/pagefind-ui.js"></script>
+  <link href="/pagefind/pagefind-component-ui.css" rel="stylesheet">
+  <script src="/pagefind/pagefind-component-ui.js" type="module"></script>
 </head>
 <body>
-<header>
+<header data-pf-theme="dark">
   
     <div id="site-name">
       <img src="../.static/icons/logo-lixm-outlines.svg" alt="my diamond-shape logo; quite minimalisitic." width="32px" height="32px">
@@ -78,20 +78,7 @@
         
       </ul>
     </nav>
-    <div id="search"></div>
-    <script>
-        window.addEventListener('DOMContentLoaded', (event) => {
-            new PagefindUI({
-            
-                element: "#search",
-            
-                showSubResults: true,
-            
-                showImages: false,
-            
-            });
-        });
-    </script>
+    <pagefind-searchbox show-sub-results=true></pagefind-searchbox>
   
 </header>
 <main>
@@ -177,7 +164,7 @@ Yellow, black. Yellow, black. Yellow, black. Yellow, black.
 <p><strong>NEVER EXECUTE</strong>:</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span><span class="o">,</span><span class="w"> </span><span class="nn">sys</span>
 
-<span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;C:\Windows\System32&quot;</span><span class="p">)</span>
+<span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="sa">r</span><span class="s2">"C:\Windows\System32"</span><span class="p">)</span>
 </code></pre></div>
 </div>
 <p>Testing line blocks (end with 2 whitespaces):</p>
@@ -199,7 +186,7 @@ and the third line</p>
 <p class="admonition-title">Note</p>
 <p>you better check behing you !!! ha jk ... unless ?</p>
 </div>
-<p><div class="highlight"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;I like frogs&quot;</span><span class="p">)</span>
+<p><div class="highlight"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="s2">"I like frogs"</span><span class="p">)</span>
 </code></pre></div>
 end of the quote</p>
 </blockquote>
@@ -411,9 +398,9 @@ because it is escaped.</p>
 <span class="kn">import</span><span class="w"> </span><span class="nn">OpenImageIO</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">oiio</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">read_image</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">oiio</span><span class="o">.</span><span class="n">ImageBuf</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Read given image from disk as oiio buffer.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">return</span> <span class="n">oiio</span><span class="o">.</span><span class="n">ImageBuf</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">))</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">write_image</span><span class="p">(</span>
@@ -422,39 +409,39 @@ because it is escaped.</p>
     <span class="n">compression</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">bitdepth</span><span class="p">:</span> <span class="n">oiio</span><span class="o">.</span><span class="n">TypeDesc</span><span class="p">,</span>
 <span class="p">):</span>
-    <span class="k">if</span> <span class="s2">&quot;:&quot;</span> <span class="ow">in</span> <span class="n">compression</span><span class="p">:</span>
-        <span class="n">compression</span><span class="p">,</span> <span class="n">quality</span> <span class="o">=</span> <span class="n">compression</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;:&quot;</span><span class="p">)</span>
-        <span class="n">image</span><span class="o">.</span><span class="n">specmod</span><span class="p">()</span><span class="o">.</span><span class="n">attribute</span><span class="p">(</span><span class="s2">&quot;quality&quot;</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">quality</span><span class="p">))</span>
-    <span class="n">image</span><span class="o">.</span><span class="n">specmod</span><span class="p">()</span><span class="o">.</span><span class="n">attribute</span><span class="p">(</span><span class="s2">&quot;compression&quot;</span><span class="p">,</span> <span class="n">compression</span><span class="p">)</span>
+    <span class="k">if</span> <span class="s2">":"</span> <span class="ow">in</span> <span class="n">compression</span><span class="p">:</span>
+        <span class="n">compression</span><span class="p">,</span> <span class="n">quality</span> <span class="o">=</span> <span class="n">compression</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">":"</span><span class="p">)</span>
+        <span class="n">image</span><span class="o">.</span><span class="n">specmod</span><span class="p">()</span><span class="o">.</span><span class="n">attribute</span><span class="p">(</span><span class="s2">"quality"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">quality</span><span class="p">))</span>
+    <span class="n">image</span><span class="o">.</span><span class="n">specmod</span><span class="p">()</span><span class="o">.</span><span class="n">attribute</span><span class="p">(</span><span class="s2">"compression"</span><span class="p">,</span> <span class="n">compression</span><span class="p">)</span>
     <span class="n">image</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">dst_path</span><span class="p">),</span> <span class="n">bitdepth</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">image</span><span class="o">.</span><span class="n">has_error</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">IOError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Cannot write image to disk: </span><span class="si">{</span><span class="n">image</span><span class="o">.</span><span class="n">geterror</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">IOError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Cannot write image to disk: </span><span class="si">{</span><span class="n">image</span><span class="o">.</span><span class="n">geterror</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </code></pre></div>
 <p>With lines :</p>
 <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="1 "></span><span class="k">def</span><span class="w"> </span><span class="nf">read_image</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">oiio</span><span class="o">.</span><span class="n">ImageBuf</span><span class="p">:</span>
-<span class="linenos" data-linenos="2 "></span><span class="w">   </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="linenos" data-linenos="2 "></span><span class="w">   </span><span class="sd">"""</span>
 <span class="linenos" data-linenos="3 "></span><span class="sd">   Read given image from disk as oiio buffer.</span>
-<span class="linenos" data-linenos="4 "></span><span class="sd">   &quot;&quot;&quot;</span>
+<span class="linenos" data-linenos="4 "></span><span class="sd">   """</span>
 <span class="linenos" data-linenos="5 "></span>   <span class="k">return</span> <span class="n">oiio</span><span class="o">.</span><span class="n">ImageBuf</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">))</span>
 </code></pre></div>
 <p>Overflowing :</p>
 <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="1 "></span><span class="k">def</span><span class="w"> </span><span class="nf">read_image</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">oiio</span><span class="o">.</span><span class="n">ImageBuf</span><span class="p">:</span>
-<span class="linenos" data-linenos="2 "></span><span class="w">   </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="linenos" data-linenos="2 "></span><span class="w">   </span><span class="sd">"""</span>
 <span class="linenos" data-linenos="3 "></span><span class="sd">   This is hopefully a long enougg line of text so we can test how a code-block will render with a noticeable overflow.</span>
-<span class="linenos" data-linenos="4 "></span><span class="sd">   &quot;&quot;&quot;</span>
+<span class="linenos" data-linenos="4 "></span><span class="sd">   """</span>
 <span class="linenos" data-linenos="5 "></span>   <span class="k">return</span> <span class="n">oiio</span><span class="o">.</span><span class="n">ImageBuf</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">))</span>
 </code></pre></div>
 <p>With title :</p>
 <div class="highlight"><span class="filename">My Cool Header</span><pre><span></span><code><span class="linenos" data-linenos="1 "></span><span class="k">def</span><span class="w"> </span><span class="nf">read_image</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">oiio</span><span class="o">.</span><span class="n">ImageBuf</span><span class="p">:</span>
-<span class="linenos" data-linenos="2 "></span><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="linenos" data-linenos="2 "></span><span class="w">    </span><span class="sd">"""</span>
 <span class="linenos" data-linenos="3 "></span><span class="sd">    This is hopefully a long enougg line of text so we can test how a code-block will render with a noticeable overflow.</span>
-<span class="linenos" data-linenos="4 "></span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos" data-linenos="4 "></span><span class="sd">    """</span>
 <span class="linenos" data-linenos="5 "></span>    <span class="k">return</span> <span class="n">oiio</span><span class="o">.</span><span class="n">ImageBuf</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">))</span>
 </code></pre></div>
 <div class="highlight"><span class="filename">My Cool Header</span><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">read_image</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">oiio</span><span class="o">.</span><span class="n">ImageBuf</span><span class="p">:</span>
-<span class="w">   </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">   </span><span class="sd">"""</span>
 <span class="sd">   This is hopefully a long enougg line of text so we can test how a code-block will render with a noticeable overflow.</span>
-<span class="sd">   &quot;&quot;&quot;</span>
+<span class="sd">   """</span>
    <span class="k">return</span> <span class="n">oiio</span><span class="o">.</span><span class="n">ImageBuf</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">))</span>
 </code></pre></div>
 <h2 id="admonitions"><a href="#admonitions">admonitions</a></h2>
@@ -520,7 +507,7 @@ because it is escaped.</p>
 <p>Do not trust this <code class="inline">code</code> !!!</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span><span class="o">,</span><span class="w"> </span><span class="nn">sys</span>
 
-<span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;C:\Windows\System32&quot;</span><span class="p">)</span>
+<span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="sa">r</span><span class="s2">"C:\Windows\System32"</span><span class="p">)</span>
 </code></pre></div>
 <p>Else you might get into <em>some</em> troubles.</p>
 </div>
@@ -754,9 +741,9 @@ that can span multiple lines</p>
 <span class="linenos" data-linenos="3 "></span>
 <span class="linenos" data-linenos="4 "></span>
 <span class="linenos" data-linenos="5 "></span><span class="k">def</span><span class="w"> </span><span class="nf">read_image</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">oiio</span><span class="o">.</span><span class="n">ImageBuf</span><span class="p">:</span>
-<span class="linenos" data-linenos="6 "></span><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="linenos" data-linenos="6 "></span><span class="w">    </span><span class="sd">"""</span>
 <span class="linenos" data-linenos="7 "></span><span class="sd">    Read given image from disk as oiio buffer.</span>
-<span class="linenos" data-linenos="8 "></span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos" data-linenos="8 "></span><span class="sd">    """</span>
 <span class="linenos" data-linenos="9 "></span>    <span class="k">return</span> <span class="n">oiio</span><span class="o">.</span><span class="n">ImageBuf</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">))</span>
 </code></pre></div>
 <p>As literal:</p>
@@ -819,7 +806,7 @@ def read_image(path: Path) -> oiio.ImageBuf:
   
     
     <p>Static website <a href="."><i>hand-crafted</i></a> using 🐍 Python !
-      Last built on <i>2026-12-08T00:41</i> from commit <i><a href="https://github.com/MrLixm/MrLixm.github.io/commit/8611dc8" target="_blank">8611dc8</a></i></p>
+      Last built on <i>2026-12-09T12:46</i> from commit <i><a href="https://github.com/MrLixm/MrLixm.github.io/commit/f9b6bc1" target="_blank">f9b6bc1</a></i></p>
     <p>By using this website you agree black/trans/everyone's lives matter 🏳️‍🌈. Otherwise, fuck off.</p>
   
 </footer>
