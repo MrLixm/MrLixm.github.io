@@ -1,0 +1,14 @@
+:root {
+    --bg-color: rgb(196, 216, 218);
+    --bg-color-M: rgb(208, 205, 175);
+    --bg-color-MM: rgb(217, 209, 178);
+    --color: rgb(10, 10, 10);
+    --color-W: rgb(20, 20, 20);
+    --color-WW: rgb(30, 30, 30);
+}
+body {
+    background: linear-gradient(0deg,rgba(165, 199, 196, 1) 0%, rgba(196, 216, 218, 1) 15%, rgba(244, 247, 237, 1) 100%);
+}
+.image-gallery img {
+    border: 15px solid rgba(255,255,255,0.5);
+}
